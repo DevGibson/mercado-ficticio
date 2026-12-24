@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Mercado Fictício</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="pagina-admin">
+    <a href="#conteudo-principal" class="pular-conteudo">
+      Pular para o conteúdo principal
+    </a>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-identidade">
+        <a href="dashboard.html" class="admin-logo">
+          MERCADO <strong>FICTÍCIO</strong>
+        </a>
+        <span>PAINEL ADMINISTRATIVO</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Menu administrativo">
+        <span class="sidebar-legenda">VISÃO GERAL</span>
+        <a href="dashboard.html" class="ativo" aria-current="page">
+          <i class="fas fa-chart-pie"></i>
+          Dashboard
+        </a>
+        <span class="sidebar-legenda">GERENCIAMENTO</span>
+        <a href="produtos.html">
+          <i class="fas fa-box"></i>
+          Produtos
+        </a>
+        <a href="categorias.html">
+          <i class="fas fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="promocoes.html">
+          <i class="fas fa-tags"></i>
+          Promoções
+        </a>
+        <a href="estoque.html">
+          <i class="fas fa-warehouse"></i>
+          Estoque
+        </a>
+        <span class="sidebar-legenda">ADMINISTRAÇÃO</span>
+        <a href="funcionarios.html">
+          <i class="fas fa-users"></i>
+          Funcionários
+        </a>
+        <a href="relatorios.html">
+          <i class="fas fa-chart-column"></i>
+          Relatórios
+        </a>
+        <a href="configuracoes.html">
+          <i class="fas fa-gear"></i>
+          Configurações
+        </a>
+      </nav>
+      <div class="sidebar-rodape">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-globe"></i>
+          Visualizar site
+        </a>
+        <button type="button" id="sair-sistema">
+          <i class="fas fa-right-from-bracket"></i>
+          Sair do sistema
+        </button>
+      </div>
+    </aside>
+    <!-- FUNDO DO MENU MOBILE -->
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+    <!-- ÁREA PRINCIPAL -->
+    <div class="admin-area">
+      <!-- CABEÇALHO ADMINISTRATIVO -->
+      <header class="admin-header">
+        <div class="admin-header-titulo">
+          <button
+            type="button"
+            id="alternar-menu"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2>Painel administrativo</h2>
+            <span>Mercado Fictício</span>
+          </div>
+        </div>
+        <div class="admin-perfil">
+          <div class="perfil-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="perfil-info">
+            <strong>Administrador</strong>
+            <span>Gestor do sistema</span>
+          </div>
+        </div>
+      </header>
+      <!-- CONTEÚDO DO DASHBOARD -->
+      <main class="admin-conteudo" id="conteudo-principal" tabindex="-1">
+        <section class="dashboard-boas-vindas">
+          <span class="admin-destaque">VISÃO GERAL DO SISTEMA</span>
+          <h1>Bem-vindo, Administrador!</h1>
+          <p>
+            Acompanhe as informações e gerencie as operações do Mercado Fictício
+            em um só lugar.
+          </p>
+        </section>
+        <!-- INDICADORES -->
+        <section class="dashboard-indicadores" aria-label="Indicadores">
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-azul">
+              <i class="fas fa-box"></i>
+            </div>
+            <span>Produtos cadastrados</span>
+            <strong id="total-produtos">9</strong>
+            <a href="produtos.html">Gerenciar produtos</a>
+          </article>
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-amarelo">
+              <i class="fas fa-layer-group"></i>
+            </div>
+            <span>Categorias</span>
+            <strong id="total-categorias">8</strong>
+            <a href="categorias.html">Gerenciar categorias</a>
+          </article>
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-verde">
+              <i class="fas fa-tags"></i>
+            </div>
+            <span>Ofertas cadastradas</span>
+            <strong id="total-ofertas">4</strong>
+            <a href="promocoes.html">Gerenciar ofertas</a>
+          </article>
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-vermelho">
+              <i class="fas fa-warehouse"></i>
+            </div>
+            <span>Produtos com estoque crítico</span>
+            <strong id="total-estoque-baixo">0</strong>
+            <a href="estoque.html">Consultar estoque</a>
+          </article>
+        </section>
+        <!-- ÁREAS COMPLEMENTARES -->
+        <div class="dashboard-grid">
+          <!-- ACESSO RÁPIDO -->
+          <section class="dashboard-painel">
+            <div class="painel-cabecalho">
+              <h2>Acesso rápido</h2>
+              <p>Principais ferramentas de gerenciamento.</p>
+            </div>
+            <div class="atalhos-grid">
+              <a href="produtos.html" class="atalho-card">
+                <i class="fas fa-box"></i>
+                <strong>Produtos</strong>
+                <span>Gerenciar catálogo</span>
+              </a>
+              <a href="promocoes.html" class="atalho-card">
+                <i class="fas fa-tags"></i>
+                <strong>Promoções</strong>
+                <span>Gerenciar ofertas</span>
+              </a>
+              <a href="estoque.html" class="atalho-card">
+                <i class="fas fa-warehouse"></i>
+                <strong>Estoque</strong>
+                <span>Controlar produtos</span>
+              </a>
+              <a href="relatorios.html" class="atalho-card">
+                <i class="fas fa-chart-column"></i>
+                <strong>Relatórios</strong>
+                <span>Consultar indicadores</span>
+              </a>
+            </div>
+          </section>
+          <!-- ATIVIDADES RECENTES -->
+          <section class="dashboard-painel">
+            <div class="painel-cabecalho">
+              <h2>Atividades recentes</h2>
+              <p>Acompanhe as movimentações do sistema.</p>
+            </div>
+            <!-- LISTA DE ATIVIDADES -->
+            <div class="atividades-lista" id="atividades-lista"></div>
+            <!-- MENSAGEM SEM ATIVIDADES -->
+            <div class="atividades-vazio" id="atividades-vazio" hidden>
+              <i class="fas fa-clock-rotate-left"></i>
+              <h3>Nenhuma atividade registrada</h3>
+              <p>
+                As movimentações serão exibidas aqui conforme o sistema for
+                utilizado.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+      <!-- RODAPÉ ADMINISTRATIVO -->
+      <footer class="admin-rodape">
+        <p>© 2026 Mercado Fictício — Sistema de gestão</p>
+        <span>Versão 1.0 — Demonstrativa</span>
+      </footer>
+    </div>
+    <script src="../dados.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

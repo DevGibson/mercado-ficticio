@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configurações | Mercado Fictício</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="pagina-admin">
+    <a href="#conteudo-principal" class="pular-conteudo">
+      Pular para o conteúdo principal
+    </a>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-identidade">
+        <a href="dashboard.html" class="admin-logo">
+          MERCADO <strong>FICTÍCIO</strong>
+        </a>
+        <span>PAINEL ADMINISTRATIVO</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Menu administrativo">
+        <span class="sidebar-legenda">VISÃO GERAL</span>
+        <a href="dashboard.html">
+          <i class="fas fa-chart-pie"></i>
+          Dashboard
+        </a>
+        <span class="sidebar-legenda">GERENCIAMENTO</span>
+        <a href="produtos.html">
+          <i class="fas fa-box"></i>
+          Produtos
+        </a>
+        <a href="categorias.html">
+          <i class="fas fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="promocoes.html">
+          <i class="fas fa-tags"></i>
+          Promoções
+        </a>
+        <a href="estoque.html">
+          <i class="fas fa-warehouse"></i>
+          Estoque
+        </a>
+        <span class="sidebar-legenda">ADMINISTRAÇÃO</span>
+        <a href="funcionarios.html">
+          <i class="fas fa-users"></i>
+          Funcionários
+        </a>
+        <a href="relatorios.html">
+          <i class="fas fa-chart-column"></i>
+          Relatórios
+        </a>
+        <a href="configuracoes.html" class="ativo" aria-current="page">
+          <i class="fas fa-gear"></i>
+          Configurações
+        </a>
+      </nav>
+      <div class="sidebar-rodape">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-globe"></i>
+          Visualizar site
+        </a>
+        <button type="button" id="sair-sistema">
+          <i class="fas fa-right-from-bracket"></i>
+          Sair do sistema
+        </button>
+      </div>
+    </aside>
+    <!-- FUNDO DO MENU MOBILE -->
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+    <!-- ÁREA PRINCIPAL -->
+    <div class="admin-area">
+      <!-- CABEÇALHO ADMINISTRATIVO -->
+      <header class="admin-header">
+        <div class="admin-header-titulo">
+          <button
+            type="button"
+            id="alternar-menu"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2>Painel administrativo</h2>
+            <span>Mercado Fictício</span>
+          </div>
+        </div>
+        <div class="admin-perfil">
+          <div class="perfil-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="perfil-info">
+            <strong>Administrador</strong>
+            <span>Gestor do sistema</span>
+          </div>
+        </div>
+      </header>
+      <!-- CONTEÚDO DO DASHBOARD -->
+      <main class="admin-conteudo" id="conteudo-principal" tabindex="-1">
+        <!-- CABEÇALHO -->
+
+        <section class="modulo-cabecalho">
+          <div>
+            <span class="admin-destaque"> ADMINISTRAÇÃO DO SISTEMA </span>
+
+            <h1>Configurações</h1>
+
+            <p>
+              Personalize as informações do mercado e gerencie as preferências
+              do sistema.
+            </p>
+          </div>
+        </section>
+
+        <!-- NAVEGAÇÃO DAS CONFIGURAÇÕES -->
+
+        <nav class="configuracoes-nav" aria-label="Áreas de configuração">
+          <button
+            type="button"
+            class="config-aba ativo"
+            data-config="identidade"
+          >
+            <i class="fas fa-store"></i>
+            Identidade do mercado
+          </button>
+
+          <button type="button" class="config-aba" data-config="contato">
+            <i class="fas fa-address-book"></i>
+            Contato e localização
+          </button>
+
+          <button type="button" class="config-aba" data-config="horarios">
+            <i class="fas fa-clock"></i>
+            Horários
+          </button>
+
+          <button type="button" class="config-aba" data-config="preferencias">
+            <i class="fas fa-sliders"></i>
+            Preferências
+          </button>
+
+          <button type="button" class="config-aba" data-config="conta">
+            <i class="fas fa-user-shield"></i>
+            Minha conta
+          </button>
+
+          <button type="button" class="config-aba" data-config="backup">
+            <i class="fas fa-database"></i>
+            Backup e restauração
+          </button>
+
+          <button type="button" class="config-aba" data-config="sistema">
+            <i class="fas fa-circle-info"></i>
+            Informações do sistema
+          </button>
+        </nav>
+
+        <p
+          id="config-mensagem"
+          class="config-mensagem"
+          role="status"
+          hidden
+        ></p>
+
+        <!-- IDENTIDADE DO MERCADO -->
+
+        <section class="admin-painel config-painel" data-painel="identidade">
+          <div class="painel-cabecalho">
+            <h2>Identidade do mercado</h2>
+            <p>Personalize a apresentação da sua empresa.</p>
+          </div>
+
+          <form class="config-form" data-form="mercado">
+            <div class="admin-campo">
+              <label for="config-nome">Nome comercial</label>
+              <input
+                type="text"
+                id="config-nome"
+                name="nome"
+                maxlength="60"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-slogan">Slogan</label>
+              <input
+                type="text"
+                id="config-slogan"
+                name="slogan"
+                maxlength="150"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-descricao"> Descrição principal </label>
+              <textarea
+                id="config-descricao"
+                name="descricao"
+                rows="3"
+                maxlength="300"
+                required
+              ></textarea>
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-sobre">Sobre o mercado</label>
+              <textarea
+                id="config-sobre"
+                name="sobre"
+                rows="5"
+                maxlength="1000"
+                required
+              ></textarea>
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-compromisso">
+                Compromisso com os clientes
+              </label>
+              <textarea
+                id="config-compromisso"
+                name="compromisso"
+                rows="3"
+                maxlength="500"
+                required
+              ></textarea>
+            </div>
+
+            <div class="config-acoes">
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+                Salvar alterações
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- CONTATO E LOCALIZAÇÃO -->
+
+        <section
+          class="admin-painel config-painel"
+          data-painel="contato"
+          hidden
+        >
+          <div class="painel-cabecalho">
+            <h2>Contato e localização</h2>
+            <p>Gerencie os canais de atendimento.</p>
+          </div>
+
+          <form class="config-form" data-form="mercado">
+            <div class="admin-campo">
+              <label for="config-endereco">Endereço</label>
+              <input
+                type="text"
+                id="config-endereco"
+                name="endereco"
+                maxlength="200"
+                required
+              />
+            </div>
+
+            <div class="admin-form-grid">
+              <div class="admin-campo">
+                <label for="config-telefone">Telefone</label>
+                <input
+                  type="tel"
+                  id="config-telefone"
+                  name="telefone"
+                  maxlength="25"
+                  placeholder="(00) 0000-0000"
+                />
+              </div>
+
+              <div class="admin-campo">
+                <label for="config-whatsapp">WhatsApp</label>
+                <input
+                  type="tel"
+                  id="config-whatsapp"
+                  name="whatsapp"
+                  maxlength="25"
+                  placeholder="55 + DDD + número"
+                />
+              </div>
+
+              <div class="admin-campo">
+                <label for="config-email">E-mail</label>
+                <input
+                  type="email"
+                  id="config-email"
+                  name="email"
+                  maxlength="120"
+                />
+              </div>
+
+              <div class="admin-campo">
+                <label for="config-instagram">Instagram</label>
+                <input
+                  type="text"
+                  id="config-instagram"
+                  name="instagram"
+                  maxlength="31"
+                  placeholder="@perfil"
+                />
+              </div>
+            </div>
+
+            <p class="config-orientacao">
+              O mapa do site utilizará o endereço informado. Os canais sem
+              preenchimento ficarão ocultos.
+            </p>
+
+            <div class="config-acoes">
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+                Salvar alterações
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- HORÁRIOS -->
+
+        <section
+          class="admin-painel config-painel"
+          data-painel="horarios"
+          hidden
+        >
+          <div class="painel-cabecalho">
+            <h2>Horário de funcionamento</h2>
+            <p>Configure os horários apresentados no site.</p>
+          </div>
+
+          <form class="config-form" data-form="mercado">
+            <div class="admin-campo">
+              <label for="config-semana">Segunda a sexta</label>
+              <input
+                type="text"
+                id="config-semana"
+                name="horarioSemana"
+                maxlength="80"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-sabado">Sábado</label>
+              <input
+                type="text"
+                id="config-sabado"
+                name="horarioSabado"
+                maxlength="80"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-domingo">Domingo</label>
+              <input
+                type="text"
+                id="config-domingo"
+                name="horarioDomingo"
+                maxlength="80"
+                required
+              />
+            </div>
+
+            <p class="config-orientacao">
+              Utilize textos como "8h às 20h" ou "Fechado".
+            </p>
+
+            <div class="config-acoes">
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+                Salvar horários
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- PREFERÊNCIAS -->
+
+        <section
+          class="admin-painel config-painel"
+          data-painel="preferencias"
+          hidden
+        >
+          <div class="painel-cabecalho">
+            <h2>Preferências do sistema</h2>
+            <p>Defina os padrões das operações do mercado.</p>
+          </div>
+
+          <form class="config-form" data-form="mercado">
+            <div class="admin-campo">
+              <label for="config-estoque-minimo"> Estoque mínimo padrão </label>
+
+              <input
+                type="number"
+                id="config-estoque-minimo"
+                name="estoqueMinimoPadrao"
+                min="0"
+                max="1000000"
+                step="1"
+                required
+              />
+            </div>
+
+            <p class="config-orientacao">
+              Aplicado aos produtos sem estoque mínimo personalizado.
+            </p>
+
+            <div class="config-acoes">
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+                Salvar preferências
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- MINHA CONTA -->
+
+        <section class="admin-painel config-painel" data-painel="conta" hidden>
+          <div class="painel-cabecalho">
+            <h2>Minha conta</h2>
+            <p>Atualize suas informações pessoais.</p>
+          </div>
+
+          <form id="form-config-conta" class="config-form">
+            <div class="admin-campo">
+              <label for="config-conta-nome">Nome completo</label>
+              <input
+                type="text"
+                id="config-conta-nome"
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-conta-usuario">Usuário</label>
+              <input type="text" id="config-conta-usuario" readonly />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-conta-email">E-mail</label>
+              <input type="email" id="config-conta-email" maxlength="120" />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-conta-telefone">Telefone</label>
+              <input type="tel" id="config-conta-telefone" maxlength="20" />
+            </div>
+
+            <div class="config-acoes">
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+                Salvar perfil
+              </button>
+            </div>
+          </form>
+
+          <hr class="config-divisor" />
+
+          <h3>Alterar senha</h3>
+
+          <form id="form-config-senha" class="config-form">
+            <div class="admin-campo">
+              <label for="config-senha-atual">Senha atual</label>
+              <input
+                type="password"
+                id="config-senha-atual"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-nova-senha">Nova senha</label>
+              <input
+                type="password"
+                id="config-nova-senha"
+                autocomplete="new-password"
+                minlength="6"
+                maxlength="64"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label for="config-confirmar-senha"> Confirmar nova senha </label>
+              <input
+                type="password"
+                id="config-confirmar-senha"
+                autocomplete="new-password"
+                minlength="6"
+                maxlength="64"
+                required
+              />
+            </div>
+
+            <div class="config-acoes">
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-key"></i>
+                Alterar senha
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- BACKUP E RESTAURAÇÃO -->
+
+        <section class="admin-painel config-painel" data-painel="backup" hidden>
+          <div class="painel-cabecalho">
+            <h2>Backup e restauração</h2>
+            <p>Preserve os dados operacionais do sistema.</p>
+          </div>
+
+          <div class="config-backup-grid">
+            <article class="config-backup-card">
+              <i class="fas fa-cloud-arrow-down"></i>
+
+              <h3>Exportar backup</h3>
+
+              <p>
+                Gere um arquivo JSON contendo os dados operacionais e as
+                configurações do mercado.
+              </p>
+
+              <button type="button" class="admin-botao" id="exportar-backup">
+                Exportar backup
+              </button>
+            </article>
+
+            <article class="config-backup-card">
+              <i class="fas fa-cloud-arrow-up"></i>
+
+              <h3>Restaurar backup</h3>
+
+              <p>
+                Importe um arquivo de backup compatível com esta versão do
+                sistema.
+              </p>
+
+              <input
+                type="file"
+                id="arquivo-backup"
+                accept=".json,application/json"
+                hidden
+              />
+
+              <button
+                type="button"
+                class="admin-botao-secundario"
+                id="importar-backup"
+              >
+                Selecionar arquivo
+              </button>
+            </article>
+          </div>
+
+          <div class="config-aviso">
+            <i class="fas fa-triangle-exclamation"></i>
+
+            <p>
+              A restauração substitui os dados operacionais existentes. Contas
+              de funcionários e senhas não fazem parte deste backup.
+            </p>
+          </div>
+        </section>
+
+        <!-- INFORMAÇÕES DO SISTEMA -->
+
+        <section
+          class="admin-painel config-painel"
+          data-painel="sistema"
+          hidden
+        >
+          <div class="painel-cabecalho">
+            <h2>Informações do sistema</h2>
+            <p>Consulte a estrutura e o armazenamento.</p>
+          </div>
+
+          <div class="config-sistema-lista">
+            <div>
+              <span>Nome do sistema</span>
+              <strong id="sistema-nome">Mercado Fictício</strong>
+            </div>
+
+            <div>
+              <span>Versão</span>
+              <strong>1.0 — Demonstrativa</strong>
+            </div>
+
+            <div>
+              <span>Tecnologias</span>
+              <strong>HTML, CSS e JavaScript</strong>
+            </div>
+
+            <div>
+              <span>Armazenamento</span>
+              <strong>localStorage</strong>
+            </div>
+
+            <div>
+              <span>Volume estimado dos dados</span>
+              <strong id="sistema-armazenamento">0 KB</strong>
+            </div>
+
+            <div>
+              <span>Produtos cadastrados</span>
+              <strong id="sistema-produtos">0</strong>
+            </div>
+
+            <div>
+              <span>Funcionários cadastrados</span>
+              <strong id="sistema-funcionarios">0</strong>
+            </div>
+
+            <div>
+              <span>Movimentações registradas</span>
+              <strong id="sistema-movimentacoes">0</strong>
+            </div>
+
+            <div>
+              <span>Atividades registradas</span>
+              <strong id="sistema-atividades">0</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- RODAPÉ ADMINISTRATIVO -->
+      <footer class="admin-rodape">
+        <p>© 2026 Mercado Fictício — Sistema de gestão</p>
+        <span>Versão 1.0 — Demonstrativa</span>
+      </footer>
+    </div>
+    <script src="../dados.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

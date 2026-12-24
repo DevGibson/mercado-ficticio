@@ -1,0 +1,3137 @@
+@charset "UTF-8";
+
+/* =========================================
+   01. CONFIGURAÇÕES GERAIS
+========================================= */
+
+:root {
+  --cor-principal: #142c4b;
+  --cor-destaque: #f59e0b;
+  --cor-fundo: #ffffff;
+  --cor-superficie: #f3f4f6;
+  --cor-texto: #222222;
+  --cor-secundaria: #666666;
+  --cor-erro: #dc2626;
+  --cor-sucesso: #16a34a;
+  --cor-destaque-texto: #92400e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--cor-texto);
+}
+
+input,
+button {
+  font-family: inherit;
+}
+
+/* =========================================
+   02. PÁGINA DE LOGIN
+========================================= */
+
+.pagina-login {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+
+  background: linear-gradient(135deg, #142c4b, #203e60);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* =========================================
+   03. IDENTIDADE DO SISTEMA
+========================================= */
+
+.login-identidade {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.admin-logo {
+  display: inline-block;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-logo strong {
+  color: var(--cor-destaque);
+}
+
+.login-identidade span {
+  display: block;
+  margin-top: 10px;
+
+  color: #d1d5db;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   04. CARD DE LOGIN
+========================================= */
+
+.login-card {
+  background-color: var(--cor-fundo);
+  padding: 35px;
+  border-radius: 14px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.login-cabecalho {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-icone {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--cor-superficie);
+  color: var(--cor-principal);
+
+  border-radius: 50%;
+  font-size: 26px;
+}
+
+.login-cabecalho h1 {
+  color: var(--cor-principal);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.login-cabecalho p {
+  color: var(--cor-secundaria);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   05. FORMULÁRIO DE LOGIN
+========================================= */
+
+.campo-login {
+  margin-bottom: 20px;
+}
+
+.campo-login label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--cor-principal);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.campo-entrada {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 50px;
+  padding: 0 15px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  transition: border-color 0.3s;
+}
+
+.campo-entrada:focus-within {
+  border-color: var(--cor-destaque);
+}
+
+.campo-entrada > i {
+  color: var(--cor-secundaria);
+  font-size: 15px;
+}
+
+.campo-entrada input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--cor-texto);
+  font-size: 14px;
+}
+
+#mostrar-senha {
+  background: transparent;
+  border: none;
+  padding: 5px;
+
+  color: var(--cor-secundaria);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* =========================================
+   06. BOTÃO DE LOGIN
+========================================= */
+
+.botao-login {
+  width: 100%;
+  min-height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background-color: var(--cor-destaque);
+  color: var(--cor-principal);
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.botao-login:hover {
+  background-color: var(--cor-principal);
+  color: #ffffff;
+}
+
+.botao-login:focus-visible,
+#mostrar-senha:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   07. MENSAGENS DO FORMULÁRIO
+========================================= */
+
+.mensagem-login {
+  margin-bottom: 20px;
+  padding: 12px;
+
+  background-color: #fef2f2;
+  color: var(--cor-erro);
+
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   08. RETORNO AO SITE
+========================================= */
+
+.login-retorno {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.login-retorno a {
+  color: var(--cor-secundaria);
+  font-size: 13px;
+  text-decoration: none;
+
+  transition: color 0.3s;
+}
+
+.login-retorno a:hover {
+  color: var(--cor-principal);
+}
+
+.login-retorno i {
+  margin-right: 5px;
+}
+
+/* =========================================
+   09. RODAPÉ DO LOGIN
+========================================= */
+
+.login-rodape {
+  text-align: center;
+  margin-top: 25px;
+
+  color: #d1d5db;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.login-rodape span {
+  color: #a9b7ca;
+}
+
+/* =========================================
+   10. ESTRUTURA ADMINISTRATIVA
+========================================= */
+
+.pagina-admin {
+  min-height: 100vh;
+  background-color: var(--cor-superficie);
+}
+
+.admin-area {
+  min-height: 100vh;
+  margin-left: 260px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-conteudo {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+/* =========================================
+   11. MENU LATERAL
+========================================= */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 260px;
+  padding: 25px 18px;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--cor-principal);
+  color: #ffffff;
+
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar-identidade {
+  padding: 10px 5px 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-identidade .admin-logo {
+  font-size: 20px;
+}
+
+.sidebar-identidade > span {
+  display: block;
+  margin-top: 10px;
+
+  color: #a9b7ca;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin-top: 15px;
+}
+
+.sidebar-legenda {
+  margin: 20px 12px 8px;
+
+  color: #a9b7ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar-nav a,
+.sidebar-rodape a,
+.sidebar-rodape button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 13px 12px;
+
+  background: transparent;
+  color: #e5e7eb;
+
+  border: none;
+  border-radius: 6px;
+
+  text-decoration: none;
+  text-align: left;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.sidebar-nav i,
+.sidebar-rodape i {
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.ativo,
+.sidebar-rodape a:hover,
+.sidebar-rodape button:hover {
+  background-color: #203e60;
+  color: var(--cor-destaque);
+}
+
+.sidebar-nav a.ativo {
+  box-shadow: inset 3px 0 0 var(--cor-destaque);
+}
+
+.sidebar-rodape {
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+#sair-sistema {
+  color: #fca5a5;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 90;
+}
+
+/* =========================================
+   12. CABEÇALHO ADMINISTRATIVO
+========================================= */
+
+.admin-header {
+  min-height: 80px;
+  padding: 15px 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background-color: var(--cor-fundo);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-header-titulo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-header-titulo h2 {
+  color: var(--cor-principal);
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.admin-header-titulo span {
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+#alternar-menu {
+  display: none;
+
+  padding: 8px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--cor-principal);
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.admin-perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perfil-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--cor-principal);
+  color: #ffffff;
+
+  border-radius: 50%;
+}
+
+.perfil-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.perfil-info strong {
+  color: var(--cor-principal);
+  font-size: 13px;
+}
+
+.perfil-info span {
+  color: var(--cor-secundaria);
+  font-size: 11px;
+}
+
+/* =========================================
+   13. BOAS-VINDAS DO DASHBOARD
+========================================= */
+
+.dashboard-boas-vindas {
+  margin-bottom: 30px;
+}
+
+.admin-destaque {
+  color: var(--cor-destaque-texto);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-boas-vindas h1 {
+  margin: 12px 0;
+
+  color: var(--cor-principal);
+  font-size: 30px;
+}
+
+.dashboard-boas-vindas p {
+  color: var(--cor-secundaria);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   14. INDICADORES DO DASHBOARD
+========================================= */
+
+.dashboard-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.indicador-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 22px;
+
+  background-color: var(--cor-fundo);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  transition: box-shadow 0.3s;
+}
+
+.indicador-card:hover {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.indicador-icone {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.indicador-azul {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.indicador-amarelo {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.indicador-verde {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.indicador-vermelho {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.indicador-card > span {
+  color: var(--cor-secundaria);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.indicador-card > strong {
+  color: var(--cor-principal);
+  font-size: 32px;
+}
+
+.indicador-card > a {
+  margin-top: auto;
+
+  color: var(--cor-principal);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.indicador-card > a:hover {
+  color: #b45309;
+}
+
+/* =========================================
+   15. PAINÉIS COMPLEMENTARES
+========================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.dashboard-painel {
+  min-width: 0;
+  padding: 25px;
+
+  background-color: var(--cor-fundo);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.painel-cabecalho {
+  margin-bottom: 25px;
+}
+
+.painel-cabecalho h2 {
+  color: var(--cor-principal);
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.painel-cabecalho p {
+  color: var(--cor-secundaria);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   16. ACESSO RÁPIDO
+========================================= */
+
+.atalhos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.atalho-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 20px 15px;
+
+  background-color: var(--cor-superficie);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+.atalho-card i {
+  color: var(--cor-principal);
+  font-size: 22px;
+}
+
+.atalho-card strong {
+  color: var(--cor-principal);
+  font-size: 14px;
+}
+
+.atalho-card span {
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+.atalho-card:hover {
+  background-color: #fffbeb;
+  border-color: var(--cor-destaque);
+}
+
+/* =========================================
+   17. ATIVIDADES RECENTES
+========================================= */
+
+.atividades-vazio {
+  min-height: 220px;
+  padding: 25px 15px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  text-align: center;
+}
+
+.atividades-vazio i {
+  color: #9ca3af;
+  font-size: 38px;
+}
+
+.atividades-vazio h3 {
+  color: var(--cor-principal);
+  font-size: 15px;
+}
+
+.atividades-vazio p {
+  max-width: 260px;
+
+  color: var(--cor-secundaria);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   18. RODAPÉ ADMINISTRATIVO
+========================================= */
+
+.admin-rodape {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 20px 35px;
+
+  background-color: var(--cor-fundo);
+  border-top: 1px solid #e5e7eb;
+
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+/* =========================================
+   19. CABEÇALHO DOS MÓDULOS
+========================================= */
+
+.modulo-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.modulo-cabecalho h1 {
+  margin: 10px 0;
+
+  color: var(--cor-principal);
+  font-size: 30px;
+}
+
+.modulo-cabecalho p {
+  color: var(--cor-secundaria);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   20. BOTÕES ADMINISTRATIVOS
+========================================= */
+
+.admin-botao,
+.admin-botao-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 12px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.admin-botao {
+  background-color: var(--cor-destaque);
+  color: var(--cor-principal);
+}
+
+.admin-botao:hover {
+  background-color: var(--cor-principal);
+  color: #ffffff;
+}
+
+.admin-botao-secundario {
+  background-color: #ffffff;
+  color: var(--cor-principal);
+  border-color: #d1d5db;
+}
+
+.admin-botao-secundario:hover {
+  background-color: var(--cor-superficie);
+}
+
+/* =========================================
+   21. PAINÉIS ADMINISTRATIVOS
+========================================= */
+
+.admin-painel {
+  min-width: 0;
+  padding: 25px;
+
+  background-color: var(--cor-fundo);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+/* =========================================
+   22. FILTROS ADMINISTRATIVOS
+========================================= */
+
+.admin-filtros {
+  display: flex;
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.admin-filtros input,
+.admin-filtros select {
+  min-height: 45px;
+  padding: 0 15px;
+
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.admin-filtros input {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-filtros select {
+  width: 220px;
+}
+
+/* =========================================
+   23. TABELAS ADMINISTRATIVAS
+========================================= */
+
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-tabela {
+  width: 100%;
+  min-width: 680px;
+
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-tabela th {
+  padding: 15px;
+
+  background-color: var(--cor-superficie);
+  color: var(--cor-principal);
+
+  font-size: 13px;
+}
+
+.admin-tabela td {
+  padding: 15px;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  color: var(--cor-texto);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.admin-tabela tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.tabela-produto-imagem {
+  display: block;
+
+  width: 55px;
+  height: 55px;
+
+  padding: 5px;
+
+  background-color: var(--cor-superficie);
+  border-radius: 6px;
+
+  object-fit: contain;
+}
+
+.tabela-produto-sem-imagem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 55px;
+  height: 55px;
+
+  background-color: var(--cor-superficie);
+  color: var(--cor-secundaria);
+  border-radius: 6px;
+}
+
+.tabela-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.acao-editar,
+.acao-excluir {
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.acao-editar {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.acao-excluir {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.acao-editar:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.acao-excluir:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.admin-vazio {
+  padding: 40px 15px;
+
+  color: var(--cor-secundaria);
+  text-align: center;
+  font-size: 14px;
+}
+
+/* =========================================
+   24. JANELAS MODAIS
+========================================= */
+
+.admin-modal {
+  position: fixed;
+  inset: 0;
+
+  width: calc(100% - 30px);
+  max-width: 540px;
+  max-height: 90vh;
+
+  margin: auto;
+  padding: 25px;
+
+  background-color: #ffffff;
+  border: none;
+  border-radius: 12px;
+
+  overflow-y: auto;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.admin-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-cabecalho h2 {
+  color: var(--cor-principal);
+  font-size: 22px;
+}
+
+.modal-cabecalho button {
+  padding: 5px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--cor-secundaria);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+/* =========================================
+   25. FORMULÁRIOS ADMINISTRATIVOS
+========================================= */
+
+.admin-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 18px;
+}
+
+.admin-campo label {
+  color: var(--cor-principal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-campo input,
+.admin-campo select,
+.admin-campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--cor-texto);
+}
+
+.admin-campo textarea {
+  resize: vertical;
+}
+
+.admin-campo input:focus,
+.admin-campo select:focus,
+.admin-campo textarea:focus,
+.admin-filtros input:focus,
+.admin-filtros select:focus {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 1px;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* =========================================
+   26. GERENCIAMENTO DE CATEGORIAS
+========================================= */
+
+.categoria-quantidade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 35px;
+  padding: 6px 12px;
+
+  background-color: #dbeafe;
+  color: var(--cor-principal);
+
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.categoria-descricao-tabela {
+  min-width: 160px;
+  max-width: 300px;
+
+  color: var(--cor-secundaria);
+  line-height: 1.5;
+}
+
+/* =========================================
+   27. GERENCIAMENTO DE PROMOÇÕES
+========================================= */
+
+.promocoes-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+/* PREÇO ORIGINAL */
+.promocao-preco-original {
+  color: var(--cor-secundaria);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+/* PREÇO PROMOCIONAL */
+.promocao-preco-atual {
+  color: var(--cor-erro);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* PERCENTUAL DE DESCONTO */
+.promocao-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+
+  background-color: #dcfce7;
+  color: #15803d;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* BOTÃO ENCERRAR PROMOÇÃO */
+.acao-encerrar {
+  width: 35px;
+  height: 35px;
+
+  background-color: #fee2e2;
+  color: #dc2626;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.acao-encerrar:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* CAMPO SOMENTE PARA LEITURA */
+.admin-campo input[readonly] {
+  background-color: var(--cor-superficie);
+  color: var(--cor-secundaria);
+  cursor: default;
+}
+
+/* RESUMO DO DESCONTO */
+.promocao-resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+
+  padding: 20px;
+
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+}
+
+.promocao-resumo div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promocao-resumo span {
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+.promocao-resumo strong {
+  color: #15803d;
+  font-size: 22px;
+}
+
+/* =========================================
+   28. REGISTRO DE ATIVIDADES
+========================================= */
+
+.atividades-vazio[hidden] {
+  display: none;
+}
+
+.atividades-lista {
+  display: flex;
+  flex-direction: column;
+
+  max-height: 380px;
+
+  overflow-y: auto;
+}
+
+.atividade-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 15px 5px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.atividade-item:last-child {
+  border-bottom: none;
+}
+
+/* ÍCONE DA ATIVIDADE */
+.atividade-icone {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+}
+
+.atividade-azul {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.atividade-verde {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.atividade-amarelo {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.atividade-vermelho {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* INFORMAÇÕES DA ATIVIDADE */
+.atividade-info {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.atividade-info strong {
+  color: var(--cor-principal);
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.atividade-info p {
+  color: var(--cor-secundaria);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.atividade-info time {
+  color: var(--cor-secundaria);
+  font-size: 11px;
+}
+
+.atividade-modulo {
+  color: var(--cor-principal);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* BARRA DE ROLAGEM */
+.atividades-lista::-webkit-scrollbar {
+  width: 5px;
+}
+
+.atividades-lista::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 5px;
+}
+
+.atividades-lista::-webkit-scrollbar-track {
+  background-color: var(--cor-superficie);
+}
+
+/* =========================================
+   29. GERENCIAMENTO DE ESTOQUE
+========================================= */
+
+.estoque-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.estoque-painel {
+  margin-bottom: 25px;
+}
+
+.estoque-filtros {
+  flex-wrap: wrap;
+}
+
+.estoque-filtros input {
+  flex: 1 1 200px;
+}
+
+/* SITUAÇÕES DO ESTOQUE */
+.estoque-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 10px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.estoque-normal {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.estoque-baixo {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.estoque-esgotado {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.estoque-quantidade {
+  color: var(--cor-principal);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* BOTÕES DE MOVIMENTAÇÃO */
+.acao-entrada,
+.acao-saida {
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.acao-entrada {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.acao-saida {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.acao-entrada:hover {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.acao-saida:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.acao-saida:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* RESUMO DA MOVIMENTAÇÃO */
+.estoque-resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+
+  padding: 20px;
+  margin-bottom: 15px;
+
+  background-color: var(--cor-superficie);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.estoque-resumo div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.estoque-resumo span {
+  color: var(--cor-secundaria);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.estoque-resumo strong {
+  color: var(--cor-principal);
+  font-size: 26px;
+}
+
+.estoque-resumo strong.saldo-invalido {
+  color: var(--cor-erro);
+}
+
+/* HISTÓRICO DE MOVIMENTAÇÕES */
+.movimentacao-entrada {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.movimentacao-saida {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.movimentacao-motivo {
+  min-width: 160px;
+  max-width: 280px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#tabela-movimentacoes td:first-child {
+  white-space: nowrap;
+}
+
+/* =========================================
+   30. GERENCIAMENTO DE FUNCIONÁRIOS
+========================================= */
+
+.funcionarios-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.funcionarios-filtros {
+  flex-wrap: wrap;
+}
+
+.funcionarios-filtros input {
+  flex: 1 1 220px;
+}
+
+/* IDENTIFICAÇÃO DO FUNCIONÁRIO */
+
+.funcionario-identidade {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 180px;
+}
+
+.funcionario-avatar {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--cor-principal);
+  color: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.funcionario-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.funcionario-info strong {
+  color: var(--cor-principal);
+  font-size: 13px;
+}
+
+.funcionario-info span {
+  color: var(--cor-secundaria);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* NÍVEIS E SITUAÇÕES */
+
+.funcionario-nivel,
+.funcionario-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 10px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nivel-administrador {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+
+.nivel-gerente {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.nivel-estoquista {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.nivel-operador {
+  background-color: #f3f4f6;
+  color: #4b5563;
+}
+
+.funcionario-ativo {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.funcionario-inativo {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* BOTÕES DE ATIVAÇÃO E DESATIVAÇÃO */
+
+.acao-ativar,
+.acao-desativar {
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.acao-ativar {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.acao-desativar {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.acao-ativar:hover {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.acao-desativar:hover:not(:disabled) {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.acao-desativar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   31. PERMISSÕES DOS FUNCIONÁRIOS
+========================================= */
+
+.funcionarios-permissoes {
+  margin-top: 25px;
+}
+
+.permissoes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.permissao-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  padding: 20px;
+
+  background-color: var(--cor-superficie);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.permissao-card > i {
+  color: var(--cor-principal);
+  font-size: 24px;
+}
+
+.permissao-card h3 {
+  color: var(--cor-principal);
+  font-size: 16px;
+}
+
+.permissao-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  list-style: none;
+}
+
+.permissao-card li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+.permissao-card li i {
+  color: var(--cor-sucesso);
+}
+
+/* PRÉVIA DAS PERMISSÕES NO MODAL */
+.funcionario-acessos {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  padding: 18px;
+  margin-bottom: 15px;
+
+  background-color: var(--cor-superficie);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.funcionario-acessos > strong {
+  color: var(--cor-principal);
+  font-size: 13px;
+}
+
+#funcionario-acessos-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.funcionario-acesso-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  background-color: #dbeafe;
+  color: #1d4ed8;
+
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   32. CREDENCIAIS DOS FUNCIONÁRIOS
+========================================= */
+
+.funcionario-credenciais {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  padding: 18px;
+  margin-bottom: 15px;
+
+  background-color: var(--cor-superficie);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.funcionario-credenciais > strong {
+  color: var(--cor-principal);
+  font-size: 13px;
+}
+
+.funcionario-credenciais > strong i {
+  margin-right: 5px;
+}
+
+.funcionario-credenciais .admin-campo {
+  margin-bottom: 0;
+}
+
+.funcionario-credenciais p {
+  color: var(--cor-secundaria);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   33. CONTROLE VISUAL DE PERMISSÕES
+========================================= */
+
+.acesso-restrito {
+  display: none !important;
+}
+
+.perfil-info strong,
+.perfil-info span {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   34. GERENCIAMENTO DE CREDENCIAIS
+========================================= */
+
+.acao-credenciais {
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 6px;
+
+  background-color: #ede9fe;
+  color: #6d28d9;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.acao-credenciais:hover {
+  background-color: #6d28d9;
+  color: #ffffff;
+}
+
+.credenciais-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 7px 10px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.credenciais-cadastradas {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.credenciais-ausentes {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+/* IDENTIFICAÇÃO DO FUNCIONÁRIO */
+
+.credenciais-identidade {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 18px;
+  margin-bottom: 20px;
+
+  background-color: var(--cor-superficie);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.credenciais-identidade > i {
+  color: var(--cor-principal);
+  font-size: 28px;
+}
+
+.credenciais-identidade div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.credenciais-identidade strong {
+  color: var(--cor-principal);
+  font-size: 15px;
+}
+
+.credenciais-identidade span {
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+/* SENHA PROTEGIDA */
+
+.credenciais-senha-atual {
+  display: flex;
+  align-items: center;
+
+  min-height: 45px;
+  padding: 12px;
+
+  background-color: var(--cor-superficie);
+  color: var(--cor-secundaria);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+
+  font-size: 13px;
+}
+
+.credenciais-orientacao {
+  margin-bottom: 20px;
+
+  color: var(--cor-secundaria);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   35. EXCLUSÃO DE CREDENCIAIS
+========================================= */
+
+.credenciais-exclusao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 18px;
+  margin-top: 20px;
+
+  background-color: #fef2f2;
+
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+.credenciais-exclusao strong {
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.credenciais-exclusao p {
+  color: var(--cor-secundaria);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.botao-excluir-credenciais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 15px;
+
+  background-color: #ffffff;
+  color: #dc2626;
+
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao-excluir-credenciais:hover:not(:disabled) {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.botao-excluir-credenciais:disabled,
+.acao-excluir:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.funcionario-credenciais[hidden] {
+  display: none;
+}
+
+/* =========================================
+   36. GERENCIAMENTO DE RELATÓRIOS
+========================================= */
+
+.relatorios-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.relatorios-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.relatorios-graficos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.relatorios-graficos .admin-painel {
+  min-width: 0;
+}
+
+/* =========================================
+   37. GRÁFICOS DE RELATÓRIOS
+========================================= */
+
+/* GRÁFICO DE BARRAS */
+
+.relatorio-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  padding: 15px 0;
+}
+
+.relatorio-barra-item {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 35px;
+  align-items: center;
+  gap: 12px;
+}
+
+.relatorio-barra-nome {
+  color: var(--cor-secundaria);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.relatorio-barra-trilho {
+  height: 15px;
+
+  background-color: var(--cor-superficie);
+
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.relatorio-barra-preenchimento {
+  height: 100%;
+
+  background-color: var(--cor-principal);
+
+  border-radius: 5px;
+
+  transition: width 0.4s ease;
+}
+
+.relatorio-barra-valor {
+  color: var(--cor-principal);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-align: right;
+}
+
+/* GRÁFICO CIRCULAR */
+
+.relatorio-estoque-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+
+  padding: 25px 0;
+}
+
+.relatorio-grafico-circular {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 180px;
+  height: 180px;
+
+  flex-shrink: 0;
+
+  background-color: #e5e7eb;
+
+  border-radius: 50%;
+}
+
+.relatorio-grafico-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: 135px;
+  height: 135px;
+
+  background-color: var(--cor-fundo);
+
+  border-radius: 50%;
+}
+
+.relatorio-grafico-centro strong {
+  color: var(--cor-principal);
+
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.relatorio-grafico-centro span {
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+/* LEGENDAS */
+
+.relatorio-legendas {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.relatorio-legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+.relatorio-legenda-cor {
+  width: 12px;
+  height: 12px;
+
+  flex-shrink: 0;
+
+  border-radius: 3px;
+}
+
+.relatorio-legenda-item strong {
+  margin-left: auto;
+
+  color: var(--cor-principal);
+}
+
+/* =========================================
+   38. FILTROS E TABELAS DOS RELATÓRIOS
+========================================= */
+
+.relatorios-filtros {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  padding: 18px;
+  margin: 20px 0;
+
+  background-color: var(--cor-superficie);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.relatorios-filtros .admin-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  flex: 1 1 160px;
+
+  margin: 0;
+}
+
+.relatorios-filtros label {
+  color: var(--cor-principal);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.relatorios-filtros input,
+.relatorios-filtros select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+
+  padding: 10px 12px;
+
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+
+  font-size: 13px;
+}
+
+.relatorio-filtro-data[hidden] {
+  display: none;
+}
+
+#relatorio-vazio[hidden],
+#relatorio-erro[hidden] {
+  display: none;
+}
+
+.relatorio-atualizacao {
+  margin-top: 20px;
+
+  color: var(--cor-secundaria);
+  font-size: 11px;
+  text-align: right;
+}
+
+#relatorio-tabela-corpo td {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   39. NAVEGAÇÃO DAS CONFIGURAÇÕES
+========================================= */
+
+.configuracoes-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.config-aba {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 105px;
+  padding: 18px;
+
+  background-color: #ffffff;
+  color: var(--cor-principal);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.config-aba i {
+  font-size: 23px;
+}
+
+.config-aba:hover {
+  border-color: var(--cor-destaque);
+}
+
+.config-aba.ativo {
+  background-color: var(--cor-principal);
+  color: #ffffff;
+  border-color: var(--cor-principal);
+}
+
+.config-aba.ativo i {
+  color: var(--cor-destaque);
+}
+
+.config-painel[hidden],
+.config-mensagem[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   40. FORMULÁRIOS DE CONFIGURAÇÃO
+========================================= */
+
+.config-form {
+  margin-top: 25px;
+}
+
+.config-form .admin-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.config-form label {
+  color: var(--cor-principal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.config-form input,
+.config-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+
+  background-color: #ffffff;
+  color: var(--cor-texto);
+
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.config-form textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.config-form input:focus,
+.config-form textarea:focus {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 1px;
+}
+
+.config-form input[readonly] {
+  background-color: var(--cor-superficie);
+}
+
+.config-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+
+.config-orientacao {
+  color: var(--cor-secundaria);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.config-divisor {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 30px 0;
+}
+
+.config-mensagem {
+  padding: 15px;
+  margin-bottom: 20px;
+
+  background-color: #dcfce7;
+  color: #15803d;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.config-mensagem.erro {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+/* =========================================
+   41. BACKUP E RESTAURAÇÃO
+========================================= */
+
+.config-backup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-top: 25px;
+}
+
+.config-backup-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+
+  padding: 25px;
+
+  background-color: var(--cor-superficie);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.config-backup-card > i {
+  color: var(--cor-principal);
+  font-size: 30px;
+}
+
+.config-backup-card h3 {
+  color: var(--cor-principal);
+  font-size: 17px;
+}
+
+.config-backup-card p {
+  color: var(--cor-secundaria);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.config-backup-card button {
+  margin-top: auto;
+}
+
+.config-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 18px;
+  margin-top: 25px;
+
+  background-color: #fffbeb;
+  color: #92400e;
+
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   42. INFORMAÇÕES DO SISTEMA
+========================================= */
+
+.config-sistema-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.config-sistema-lista > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  padding: 18px 0;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.config-sistema-lista span {
+  color: var(--cor-secundaria);
+  font-size: 13px;
+}
+
+.config-sistema-lista strong {
+  color: var(--cor-principal);
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   43. ENCARTE DIGITAL — ADMINISTRAÇÃO
+========================================= */
+
+.encarte-admin {
+  margin-top: 30px;
+}
+
+.encarte-admin-resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  padding: 20px;
+  margin: 25px 0;
+
+  background-color: var(--cor-superficie);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.encarte-admin-resumo > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.encarte-admin-resumo span {
+  color: var(--cor-secundaria);
+  font-size: 12px;
+}
+
+.encarte-admin-resumo strong {
+  color: var(--cor-principal);
+  font-size: 18px;
+}
+
+.encarte-admin-status {
+  display: inline-block;
+  padding: 7px 12px;
+
+  background-color: #fef3c7;
+  color: #b45309 !important;
+
+  border-radius: 6px;
+
+  font-size: 13px !important;
+}
+
+.encarte-admin-status[data-status="vigente"] {
+  background-color: #dcfce7;
+  color: #15803d !important;
+}
+
+.encarte-admin-status[data-status="agendado"] {
+  background-color: #dbeafe;
+  color: #1d4ed8 !important;
+}
+
+.encarte-admin-status[data-status="encerrado"],
+.encarte-admin-status[data-status="sem-produtos"] {
+  background-color: #fee2e2;
+  color: #dc2626 !important;
+}
+
+/* =========================================
+   44. ENCARTE DIGITAL — SELEÇÃO DE PRODUTOS
+========================================= */
+
+.encarte-admin-selecao {
+  margin: 25px 0;
+
+  padding: 20px;
+
+  background-color: var(--cor-superficie);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.encarte-admin-selecao h3 {
+  color: var(--cor-principal);
+  font-size: 16px;
+}
+
+.encarte-admin-ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin: 20px 0;
+}
+
+.encarte-admin-produtos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.encarte-admin-produto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 15px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.encarte-admin-produto:has(input:checked) {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 1px var(--cor-destaque);
+}
+
+.encarte-admin-produto input {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  accent-color: var(--cor-principal);
+  cursor: pointer;
+}
+
+.encarte-admin-produto img {
+  width: 55px;
+  height: 55px;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+}
+
+.encarte-admin-produto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.encarte-admin-produto-info strong {
+  color: var(--cor-principal);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.encarte-admin-produto-info del {
+  color: var(--cor-secundaria);
+  font-size: 11px;
+}
+
+.encarte-admin-produto-info span {
+  color: #15803d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.encarte-admin-acoes {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+/* =========================================
+   ACESSIBILIDADE GERAL
+========================================= */
+
+/* NAVEGAÇÃO POR TECLADO */
+
+:focus-visible {
+  outline: 3px solid var(--cor-principal);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 0 5px var(--cor-principal);
+}
+
+/* ATALHO PARA O CONTEÚDO PRINCIPAL */
+
+.pular-conteudo {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+
+  max-width: calc(100% - 24px);
+  padding: 12px 18px;
+
+  background-color: var(--cor-principal);
+  color: #ffffff;
+  border-radius: 6px;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transform: translateY(-200%);
+}
+
+.pular-conteudo:focus {
+  transform: translateY(0);
+}
+
+/* CONTEÚDO PARA LEITORES DE TELA */
+
+.somente-leitor {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* PREFERÊNCIA POR MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   00. RESPONSIVIDADE
+========================================= */
+
+/* @media (max-width: 1200px) */
+
+@media (max-width: 1200px) {
+  .dashboard-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estoque-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .funcionarios-indicadores,
+  .permissoes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .relatorios-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .relatorios-graficos {
+    grid-template-columns: 1fr;
+  }
+
+  .configuracoes-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .encarte-admin-produtos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* @media (max-width: 1000px) */
+
+@media (max-width: 1000px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* @media (max-width: 900px) */
+
+@media (max-width: 900px) {
+  .sidebar {
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.aberto {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .admin-area {
+    margin-left: 0;
+  }
+
+  #alternar-menu {
+    display: block;
+  }
+
+  .admin-conteudo {
+    padding: 25px;
+  }
+
+  .admin-header,
+  .admin-rodape {
+    padding: 15px 25px;
+  }
+}
+
+/* @media (max-width: 600px) */
+
+@media (max-width: 600px) {
+  .admin-conteudo {
+    padding: 20px 15px;
+  }
+
+  .admin-header {
+    padding: 15px;
+    min-height: 70px;
+  }
+
+  .admin-header-titulo h2 {
+    font-size: 15px;
+  }
+
+  .perfil-info {
+    display: none;
+  }
+
+  .dashboard-boas-vindas h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-indicadores {
+    gap: 12px;
+  }
+
+  .indicador-card {
+    padding: 15px;
+  }
+
+  .indicador-card > strong {
+    font-size: 26px;
+  }
+
+  .dashboard-painel {
+    padding: 20px 15px;
+  }
+
+  .atalhos-grid {
+    gap: 10px;
+  }
+
+  .admin-rodape {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .promocoes-indicadores {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .promocao-resumo {
+    padding: 15px;
+  }
+
+  .promocao-resumo strong {
+    font-size: 18px;
+  }
+
+  .atividade-item {
+    gap: 10px;
+  }
+
+  .atividade-icone {
+    width: 34px;
+    height: 34px;
+
+    font-size: 13px;
+  }
+
+  .atividades-lista {
+    max-height: 350px;
+  }
+
+  .estoque-indicadores {
+    gap: 12px;
+  }
+
+  .estoque-resumo {
+    padding: 15px;
+  }
+
+  .estoque-resumo strong {
+    font-size: 22px;
+  }
+
+  .funcionarios-indicadores {
+    gap: 12px;
+  }
+
+  .permissoes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .permissao-card {
+    padding: 15px;
+  }
+
+  .credenciais-identidade,
+  .credenciais-exclusao {
+    padding: 15px;
+  }
+
+  #tabela-funcionarios .tabela-acoes {
+    flex-wrap: wrap;
+    min-width: 85px;
+  }
+
+  .relatorios-indicadores {
+    gap: 12px;
+  }
+
+  .relatorios-acoes {
+    width: 100%;
+  }
+
+  .relatorios-acoes button {
+    flex: 1;
+  }
+
+  .relatorios-filtros {
+    padding: 12px;
+  }
+
+  .relatorios-filtros .admin-campo,
+  .relatorios-filtros button {
+    flex: 1 1 100%;
+  }
+
+  .relatorio-barra-item {
+    grid-template-columns: 80px minmax(0, 1fr) 25px;
+    gap: 8px;
+  }
+
+  .configuracoes-nav {
+    gap: 10px;
+  }
+
+  .config-aba {
+    min-height: 95px;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .config-backup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .config-acoes button {
+    width: 100%;
+  }
+
+  .config-sistema-lista > div {
+    flex-wrap: wrap;
+  }
+
+  .encarte-admin-resumo,
+  .encarte-admin-selecao {
+    padding: 15px;
+  }
+
+  .encarte-admin-acoes button {
+    width: 100%;
+  }
+
+  .encarte-admin-resumo a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .encarte-admin-produto {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  /* CABEÇALHOS DOS MÓDULOS */
+  .modulo-cabecalho {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .modulo-cabecalho h1 {
+    font-size: 25px;
+  }
+
+  .modulo-cabecalho > button {
+    width: 100%;
+  }
+
+  .admin-header-titulo {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* PAINÉIS ADMINISTRATIVOS */
+  .admin-painel {
+    padding: 15px;
+  }
+
+  /* FILTROS ADMINISTRATIVOS */
+  .admin-filtros {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .admin-filtros input,
+  .admin-filtros select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-filtros input {
+    flex: auto;
+  }
+
+  /* FORMULÁRIOS ADMINISTRATIVOS */
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .admin-campo {
+    min-width: 0;
+  }
+
+  .admin-campo input,
+  .admin-campo select,
+  .admin-campo textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* JANELAS MODAIS */
+  .admin-modal {
+    padding: 18px;
+    max-height: 90dvh;
+  }
+
+  .modal-cabecalho h2 {
+    font-size: 19px;
+  }
+
+  .modal-acoes {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-acoes button {
+    width: 100%;
+  }
+
+  /* BACKUP DO SISTEMA */
+  .config-backup-card {
+    padding: 15px;
+  }
+
+  .config-backup-card button {
+    width: 100%;
+  }
+}
+
+/* @media (max-width: 480px) */
+
+@media (max-width: 480px) {
+  .pagina-login {
+    padding: 30px 15px;
+  }
+
+  .login-card {
+    padding: 25px 20px;
+  }
+
+  .admin-logo {
+    font-size: 24px;
+  }
+
+  .login-cabecalho h1 {
+    font-size: 22px;
+  }
+}
+
+/* @media (max-width: 360px) */
+
+@media (max-width: 360px) {
+  .dashboard-indicadores,
+  .atalhos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .estoque-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .funcionarios-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .relatorios-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .configuracoes-nav {
+    grid-template-columns: 1fr;
+  }
+}

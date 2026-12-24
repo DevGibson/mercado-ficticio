@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciamento de estoque | Mercado Fictício</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="pagina-admin">
+    <a href="#conteudo-principal" class="pular-conteudo">
+      Pular para o conteúdo principal
+    </a>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-identidade">
+        <a href="dashboard.html" class="admin-logo">
+          MERCADO <strong>FICTÍCIO</strong>
+        </a>
+        <span>PAINEL ADMINISTRATIVO</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Menu administrativo">
+        <span class="sidebar-legenda">VISÃO GERAL</span>
+        <a href="dashboard.html">
+          <i class="fas fa-chart-pie"></i>
+          Dashboard
+        </a>
+        <span class="sidebar-legenda">GERENCIAMENTO</span>
+        <a href="produtos.html">
+          <i class="fas fa-box"></i>
+          Produtos
+        </a>
+        <a href="categorias.html">
+          <i class="fas fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="promocoes.html">
+          <i class="fas fa-tags"></i>
+          Promoções
+        </a>
+        <a href="estoque.html" class="ativo" aria-current="page">
+          <i class="fas fa-warehouse"></i>
+          Estoque
+        </a>
+        <span class="sidebar-legenda">ADMINISTRAÇÃO</span>
+        <a href="funcionarios.html">
+          <i class="fas fa-users"></i>
+          Funcionários
+        </a>
+        <a href="relatorios.html">
+          <i class="fas fa-chart-column"></i>
+          Relatórios
+        </a>
+        <a href="configuracoes.html">
+          <i class="fas fa-gear"></i>
+          Configurações
+        </a>
+      </nav>
+      <div class="sidebar-rodape">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-globe"></i>
+          Visualizar site
+        </a>
+        <button type="button" id="sair-sistema">
+          <i class="fas fa-right-from-bracket"></i>
+          Sair do sistema
+        </button>
+      </div>
+    </aside>
+    <!-- FUNDO DO MENU MOBILE -->
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+    <!-- ÁREA PRINCIPAL -->
+    <div class="admin-area">
+      <!-- CABEÇALHO ADMINISTRATIVO -->
+      <header class="admin-header">
+        <div class="admin-header-titulo">
+          <button
+            type="button"
+            id="alternar-menu"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2>Painel administrativo</h2>
+            <span>Mercado Fictício</span>
+          </div>
+        </div>
+        <div class="admin-perfil">
+          <div class="perfil-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="perfil-info">
+            <strong>Administrador</strong>
+            <span>Gestor do sistema</span>
+          </div>
+        </div>
+      </header>
+      <!-- CONTEÚDO DO DASHBOARD -->
+      <main class="admin-conteudo" id="conteudo-principal" tabindex="-1">
+        <!-- CABEÇALHO DO MÓDULO -->
+        <section class="modulo-cabecalho">
+          <div>
+            <span class="admin-destaque"> CONTROLE OPERACIONAL </span>
+            <h1>Estoque</h1>
+            <p>
+              Controle as quantidades, entradas e saídas de mercadorias do
+              mercado.
+            </p>
+          </div>
+          <button type="button" class="admin-botao" id="nova-movimentacao">
+            <i class="fas fa-plus"></i>
+            Nova movimentação
+          </button>
+        </section>
+        <!-- INDICADORES DE ESTOQUE -->
+        <section
+          class="estoque-indicadores"
+          aria-label="Indicadores de estoque"
+        >
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-azul">
+              <i class="fas fa-boxes-stacked"></i>
+            </div>
+            <span>Unidades em estoque</span>
+            <strong id="estoque-total-unidades">0</strong>
+          </article>
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-verde">
+              <i class="fas fa-circle-check"></i>
+            </div>
+            <span>Estoque normal</span>
+            <strong id="estoque-total-normal">0</strong>
+          </article>
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-amarelo">
+              <i class="fas fa-triangle-exclamation"></i>
+            </div>
+            <span>Estoque baixo</span>
+            <strong id="estoque-total-baixo">0</strong>
+          </article>
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-vermelho">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <span>Produtos esgotados</span>
+            <strong id="estoque-total-esgotado">0</strong>
+          </article>
+        </section>
+        <!-- POSIÇÃO ATUAL DO ESTOQUE -->
+        <section class="admin-painel estoque-painel">
+          <div class="painel-cabecalho">
+            <h2>Posição atual do estoque</h2>
+            <p id="contador-estoque" role="status">0 produtos encontrados</p>
+          </div>
+          <!-- FILTROS -->
+          <div class="admin-filtros estoque-filtros">
+            <input
+              type="search"
+              id="pesquisa-estoque"
+              placeholder="Pesquisar produto..."
+              aria-label="Pesquisar produto"
+            />
+            <select
+              id="filtro-categoria-estoque"
+              aria-label="Filtrar por categoria"
+            >
+              <option value="todos">Todas as categorias</option>
+            </select>
+            <select
+              id="filtro-situacao-estoque"
+              aria-label="Filtrar por situação"
+            >
+              <option value="todos">Todas as situações</option>
+              <option value="normal">Estoque normal</option>
+              <option value="baixo">Estoque baixo</option>
+              <option value="esgotado">Esgotado</option>
+            </select>
+          </div>
+          <!-- TABELA DE ESTOQUE -->
+          <div class="tabela-container">
+            <table class="admin-tabela">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th>Quantidade</th>
+                  <th>Estoque mínimo</th>
+                  <th>Situação</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-estoque"></tbody>
+            </table>
+          </div>
+          <p class="admin-vazio" id="estoque-vazio" hidden>
+            Nenhum produto encontrado.
+          </p>
+        </section>
+        <!-- HISTÓRICO DE MOVIMENTAÇÕES -->
+        <section class="admin-painel estoque-painel">
+          <div class="painel-cabecalho">
+            <h2>Histórico de movimentações</h2>
+
+            <p>Consulte as últimas entradas e saídas de mercadorias.</p>
+          </div>
+          <div class="tabela-container">
+            <table class="admin-tabela">
+              <thead>
+                <tr>
+                  <th>Data e horário</th>
+                  <th>Produto</th>
+                  <th>Tipo</th>
+                  <th>Quantidade</th>
+                  <th>Saldo anterior</th>
+                  <th>Saldo atual</th>
+                  <th>Motivo</th>
+                  <th>Responsável</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-movimentacoes"></tbody>
+            </table>
+          </div>
+          <p class="admin-vazio" id="movimentacoes-vazio" hidden>
+            Nenhuma movimentação registrada.
+          </p>
+        </section>
+        <!-- MODAL DE MOVIMENTAÇÃO -->
+        <dialog
+          class="admin-modal"
+          id="modal-estoque"
+          aria-labelledby="modal-estoque-titulo"
+        >
+          <div class="modal-cabecalho">
+            <h2 id="modal-estoque-titulo">Movimentação de estoque</h2>
+            <button
+              type="button"
+              id="fechar-modal-estoque"
+              aria-label="Fechar formulário"
+            >
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+          <form id="form-estoque">
+            <div class="admin-campo">
+              <label for="movimentacao-produto"> Produto </label>
+              <select id="movimentacao-produto" required>
+                <option value="">Selecione um produto</option>
+              </select>
+            </div>
+            <div class="admin-campo">
+              <label for="movimentacao-tipo"> Tipo de movimentação </label>
+              <select id="movimentacao-tipo" required>
+                <option value="entrada">Entrada de mercadoria</option>
+
+                <option value="saida">Saída de mercadoria</option>
+              </select>
+            </div>
+            <div class="admin-campo">
+              <label for="movimentacao-quantidade"> Quantidade </label>
+              <input
+                type="number"
+                id="movimentacao-quantidade"
+                min="1"
+                step="1"
+                required
+              />
+            </div>
+            <div class="admin-campo">
+              <label for="movimentacao-motivo"> Motivo da movimentação </label>
+
+              <textarea
+                id="movimentacao-motivo"
+                rows="3"
+                placeholder="Ex.: Recebimento de fornecedor"
+                required
+              ></textarea>
+            </div>
+            <!-- PRÉVIA DO SALDO -->
+            <div class="estoque-resumo">
+              <div>
+                <span>Estoque atual</span>
+                <strong id="movimentacao-saldo-atual">0</strong>
+              </div>
+              <div>
+                <span>Estoque após movimentação</span>
+                <strong id="movimentacao-saldo-previsto">0</strong>
+              </div>
+            </div>
+            <p
+              class="mensagem-login"
+              id="movimentacao-erro"
+              role="alert"
+              hidden
+            ></p>
+            <div class="modal-acoes">
+              <button
+                type="button"
+                class="admin-botao-secundario"
+                id="cancelar-movimentacao"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+                Registrar movimentação
+              </button>
+            </div>
+          </form>
+        </dialog>
+        <!-- MODAL DE ESTOQUE MÍNIMO -->
+        <dialog
+          class="admin-modal"
+          id="modal-estoque-minimo"
+          aria-labelledby="modal-estoque-minimo-titulo"
+        >
+          <div class="modal-cabecalho">
+            <h2 id="modal-estoque-minimo-titulo">Configurar estoque mínimo</h2>
+            <button
+              type="button"
+              id="fechar-modal-minimo"
+              aria-label="Fechar formulário"
+            >
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+          <form id="form-estoque-minimo">
+            <input type="hidden" id="estoque-minimo-id" />
+
+            <div class="admin-campo">
+              <label for="estoque-minimo-produto"> Produto </label>
+              <input type="text" id="estoque-minimo-produto" readonly />
+            </div>
+            <div class="admin-campo">
+              <label for="estoque-minimo-quantidade"> Quantidade mínima </label>
+
+              <input
+                type="number"
+                id="estoque-minimo-quantidade"
+                min="0"
+                step="1"
+                required
+              />
+            </div>
+            <div class="modal-acoes">
+              <button
+                type="button"
+                class="admin-botao-secundario"
+                id="cancelar-estoque-minimo"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+                Salvar configuração
+              </button>
+            </div>
+          </form>
+        </dialog>
+      </main>
+      <!-- RODAPÉ ADMINISTRATIVO -->
+      <footer class="admin-rodape">
+        <p>© 2026 Mercado Fictício — Sistema de gestão</p>
+        <span>Versão 1.0 — Demonstrativa</span>
+      </footer>
+    </div>
+    <script src="../dados.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciamento de promoções | Mercado Fictício</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="pagina-admin">
+    <a href="#conteudo-principal" class="pular-conteudo">
+      Pular para o conteúdo principal
+    </a>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-identidade">
+        <a href="dashboard.html" class="admin-logo">
+          MERCADO <strong>FICTÍCIO</strong>
+        </a>
+        <span>PAINEL ADMINISTRATIVO</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Menu administrativo">
+        <span class="sidebar-legenda">VISÃO GERAL</span>
+        <a href="dashboard.html">
+          <i class="fas fa-chart-pie"></i>
+          Dashboard
+        </a>
+        <span class="sidebar-legenda">GERENCIAMENTO</span>
+        <a href="produtos.html">
+          <i class="fas fa-box"></i>
+          Produtos
+        </a>
+        <a href="categorias.html">
+          <i class="fas fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="promocoes.html" class="ativo" aria-current="page">
+          <i class="fas fa-tags"></i>
+          Promoções
+        </a>
+        <a href="estoque.html">
+          <i class="fas fa-warehouse"></i>
+          Estoque
+        </a>
+        <span class="sidebar-legenda">ADMINISTRAÇÃO</span>
+        <a href="funcionarios.html">
+          <i class="fas fa-users"></i>
+          Funcionários
+        </a>
+        <a href="relatorios.html">
+          <i class="fas fa-chart-column"></i>
+          Relatórios
+        </a>
+        <a href="configuracoes.html">
+          <i class="fas fa-gear"></i>
+          Configurações
+        </a>
+      </nav>
+      <div class="sidebar-rodape">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-globe"></i>
+          Visualizar site
+        </a>
+        <button type="button" id="sair-sistema">
+          <i class="fas fa-right-from-bracket"></i>
+          Sair do sistema
+        </button>
+      </div>
+    </aside>
+    <!-- FUNDO DO MENU MOBILE -->
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+    <!-- ÁREA PRINCIPAL -->
+    <div class="admin-area">
+      <!-- CABEÇALHO ADMINISTRATIVO -->
+      <header class="admin-header">
+        <div class="admin-header-titulo">
+          <button
+            type="button"
+            id="alternar-menu"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2>Painel administrativo</h2>
+            <span>Mercado Fictício</span>
+          </div>
+        </div>
+        <div class="admin-perfil">
+          <div class="perfil-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="perfil-info">
+            <strong>Administrador</strong>
+            <span>Gestor do sistema</span>
+          </div>
+        </div>
+      </header>
+      <!-- CONTEÚDO DO DASHBOARD -->
+      <main class="admin-conteudo" id="conteudo-principal" tabindex="-1">
+        <!-- CABEÇALHO DO MÓDULO -->
+        <section class="modulo-cabecalho">
+          <div>
+            <span class="admin-destaque">GERENCIAMENTO</span>
+            <h1>Promoções</h1>
+            <p>Crie, acompanhe e gerencie as ofertas do Mercado Fictício.</p>
+          </div>
+          <button type="button" class="admin-botao" id="nova-promocao">
+            <i class="fas fa-plus"></i>
+            Nova promoção
+          </button>
+        </section>
+        <!-- INDICADORES DE PROMOÇÕES -->
+        <section
+          class="promocoes-indicadores"
+          aria-label="Indicadores de promoções"
+        >
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-verde">
+              <i class="fas fa-tags"></i>
+            </div>
+            <span>Promoções ativas</span>
+            <strong id="promocoes-ativas">0</strong>
+          </article>
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-azul">
+              <i class="fas fa-box"></i>
+            </div>
+            <span>Produtos sem promoção</span>
+            <strong id="produtos-sem-promocao">0</strong>
+          </article>
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-amarelo">
+              <i class="fas fa-percent"></i>
+            </div>
+            <span>Desconto médio</span>
+            <strong id="desconto-medio">0%</strong>
+          </article>
+        </section>
+        <!-- LISTAGEM DE PROMOÇÕES -->
+        <section class="admin-painel">
+          <div class="painel-cabecalho">
+            <h2>Promoções cadastradas</h2>
+            <p id="contador-promocoes" role="status">0 promoções encontradas</p>
+          </div>
+          <!-- FILTROS -->
+          <div class="admin-filtros">
+            <input
+              type="search"
+              id="admin-pesquisa-promocoes"
+              placeholder="Pesquisar produto em promoção..."
+              aria-label="Pesquisar promoção"
+            />
+            <select
+              id="admin-filtro-promocao"
+              aria-label="Filtrar promoções por categoria"
+            >
+              <option value="todos">Todas as categorias</option>
+            </select>
+          </div>
+          <!-- TABELA -->
+          <div class="tabela-container">
+            <table class="admin-tabela">
+              <thead>
+                <tr>
+                  <th>Imagem</th>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th>Preço original</th>
+                  <th>Preço promocional</th>
+                  <th>Desconto</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-promocoes"></tbody>
+            </table>
+          </div>
+          <p class="admin-vazio" id="admin-promocoes-vazio" hidden>
+            Nenhuma promoção encontrada.
+          </p>
+        </section>
+        <!-- GERENCIAMENTO DO ENCARTE DIGITAL -->
+        <section class="admin-painel encarte-admin">
+          <div class="painel-cabecalho">
+            <h2>Encarte digital</h2>
+
+            <p>
+              Organize e publique campanhas promocionais para divulgação no
+              site.
+            </p>
+          </div>
+          <!-- SITUAÇÃO DA CAMPANHA -->
+          <div class="encarte-admin-resumo">
+            <div>
+              <span>Situação da campanha</span>
+
+              <strong id="encarte-admin-status" class="encarte-admin-status">
+                Rascunho
+              </strong>
+            </div>
+
+            <div>
+              <span>Produtos disponíveis selecionados</span>
+
+              <strong id="encarte-admin-total">0</strong>
+            </div>
+
+            <a
+              href="../encarte.html"
+              class="admin-botao-secundario"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fas fa-arrow-up-right-from-square"></i>
+
+              Ver página pública
+            </a>
+          </div>
+          <!-- FORMULÁRIO -->
+          <form id="form-encarte">
+            <div class="admin-campo">
+              <label for="encarte-admin-titulo"> Título da campanha </label>
+
+              <input
+                type="text"
+                id="encarte-admin-titulo"
+                maxlength="100"
+                placeholder="Ex.: Ofertas da semana"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label for="encarte-admin-subtitulo">
+                Subtítulo da campanha
+              </label>
+
+              <input
+                type="text"
+                id="encarte-admin-subtitulo"
+                maxlength="200"
+                placeholder="Ex.: Economia para sua família"
+              />
+            </div>
+
+            <div class="admin-form-grid">
+              <div class="admin-campo">
+                <label for="encarte-admin-inicio"> Data inicial </label>
+
+                <input type="date" id="encarte-admin-inicio" />
+              </div>
+
+              <div class="admin-campo">
+                <label for="encarte-admin-fim"> Data final </label>
+
+                <input type="date" id="encarte-admin-fim" />
+              </div>
+            </div>
+            <!-- SELEÇÃO DE PRODUTOS -->
+            <div class="encarte-admin-selecao">
+              <div class="painel-cabecalho">
+                <h3>Produtos do encarte</h3>
+
+                <p>Selecione os produtos em promoção que deseja divulgar.</p>
+              </div>
+
+              <div class="encarte-admin-ferramentas">
+                <button
+                  type="button"
+                  class="admin-botao-secundario"
+                  id="encarte-selecionar-todos"
+                >
+                  Selecionar todos
+                </button>
+
+                <button
+                  type="button"
+                  class="admin-botao-secundario"
+                  id="encarte-desmarcar-todos"
+                >
+                  Desmarcar todos
+                </button>
+              </div>
+
+              <div
+                class="encarte-admin-produtos"
+                id="encarte-admin-produtos"
+              ></div>
+
+              <p class="admin-vazio" id="encarte-admin-vazio" hidden>
+                Nenhum produto em promoção com estoque disponível.
+              </p>
+            </div>
+
+            <p
+              id="encarte-admin-mensagem"
+              class="config-mensagem"
+              role="status"
+              hidden
+            ></p>
+
+            <div class="encarte-admin-acoes">
+              <button
+                type="button"
+                class="admin-botao-secundario"
+                id="encarte-retirar"
+              >
+                <i class="fas fa-ban"></i>
+
+                Retirar publicação
+              </button>
+
+              <button
+                type="button"
+                class="admin-botao-secundario"
+                id="encarte-salvar-rascunho"
+              >
+                <i class="fas fa-floppy-disk"></i>
+
+                Salvar rascunho
+              </button>
+
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-bullhorn"></i>
+
+                Publicar encarte
+              </button>
+            </div>
+          </form>
+        </section>
+        <!-- MODAL DE PROMOÇÕES -->
+        <dialog
+          class="admin-modal"
+          id="modal-promocao"
+          aria-labelledby="modal-promocao-titulo"
+        >
+          <div class="modal-cabecalho">
+            <h2 id="modal-promocao-titulo">Nova promoção</h2>
+            <button
+              type="button"
+              id="fechar-modal-promocao"
+              aria-label="Fechar formulário"
+            >
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+          <form id="form-promocao">
+            <div class="admin-campo">
+              <label for="promocao-produto"> Selecione o produto </label>
+              <select id="promocao-produto" required>
+                <option value="">Selecione um produto</option>
+              </select>
+            </div>
+            <div class="admin-form-grid">
+              <div class="admin-campo">
+                <label for="promocao-preco-original">
+                  Preço original (R$)
+                </label>
+                <input
+                  type="number"
+                  id="promocao-preco-original"
+                  step="0.01"
+                  readonly
+                />
+              </div>
+              <div class="admin-campo">
+                <label for="promocao-preco-atual">
+                  Preço promocional (R$)
+                </label>
+                <input
+                  type="number"
+                  id="promocao-preco-atual"
+                  min="0.01"
+                  step="0.01"
+                  required
+                />
+              </div>
+            </div>
+            <!-- PRÉVIA DO DESCONTO -->
+            <div class="promocao-resumo">
+              <div>
+                <span>Desconto aplicado</span>
+                <strong id="promocao-desconto">0%</strong>
+              </div>
+              <div>
+                <span>Economia do cliente</span>
+                <strong id="promocao-economia">R$ 0,00</strong>
+              </div>
+            </div>
+            <div class="modal-acoes">
+              <button
+                type="button"
+                class="admin-botao-secundario"
+                id="cancelar-promocao"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+                Salvar promoção
+              </button>
+            </div>
+          </form>
+        </dialog>
+      </main>
+      <!-- RODAPÉ ADMINISTRATIVO -->
+      <footer class="admin-rodape">
+        <p>© 2026 Mercado Fictício — Sistema de gestão</p>
+        <span>Versão 1.0 — Demonstrativa</span>
+      </footer>
+    </div>
+    <script src="../dados.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

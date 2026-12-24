@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relatórios | Mercado Fictício</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="pagina-admin">
+    <a href="#conteudo-principal" class="pular-conteudo">
+      Pular para o conteúdo principal
+    </a>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-identidade">
+        <a href="dashboard.html" class="admin-logo">
+          MERCADO <strong>FICTÍCIO</strong>
+        </a>
+        <span>PAINEL ADMINISTRATIVO</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Menu administrativo">
+        <span class="sidebar-legenda">VISÃO GERAL</span>
+        <a href="dashboard.html">
+          <i class="fas fa-chart-pie"></i>
+          Dashboard
+        </a>
+        <span class="sidebar-legenda">GERENCIAMENTO</span>
+        <a href="produtos.html">
+          <i class="fas fa-box"></i>
+          Produtos
+        </a>
+        <a href="categorias.html">
+          <i class="fas fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="promocoes.html">
+          <i class="fas fa-tags"></i>
+          Promoções
+        </a>
+        <a href="estoque.html">
+          <i class="fas fa-warehouse"></i>
+          Estoque
+        </a>
+        <span class="sidebar-legenda">ADMINISTRAÇÃO</span>
+        <a href="funcionarios.html">
+          <i class="fas fa-users"></i>
+          Funcionários
+        </a>
+        <a href="relatorios.html" class="ativo" aria-current="page">
+          <i class="fas fa-chart-column"></i>
+          Relatórios
+        </a>
+        <a href="configuracoes.html">
+          <i class="fas fa-gear"></i>
+          Configurações
+        </a>
+      </nav>
+      <div class="sidebar-rodape">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-globe"></i>
+          Visualizar site
+        </a>
+        <button type="button" id="sair-sistema">
+          <i class="fas fa-right-from-bracket"></i>
+          Sair do sistema
+        </button>
+      </div>
+    </aside>
+    <!-- FUNDO DO MENU MOBILE -->
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+    <!-- ÁREA PRINCIPAL -->
+    <div class="admin-area">
+      <!-- CABEÇALHO ADMINISTRATIVO -->
+      <header class="admin-header">
+        <div class="admin-header-titulo">
+          <button
+            type="button"
+            id="alternar-menu"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2>Painel administrativo</h2>
+            <span>Mercado Fictício</span>
+          </div>
+        </div>
+        <div class="admin-perfil">
+          <div class="perfil-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="perfil-info">
+            <strong>Administrador</strong>
+            <span>Gestor do sistema</span>
+          </div>
+        </div>
+      </header>
+      <!-- CONTEÚDO DO DASHBOARD -->
+      <main class="admin-conteudo" id="conteudo-principal" tabindex="-1">
+        <!-- CABEÇALHO DO MÓDULO -->
+
+        <section class="modulo-cabecalho">
+          <div>
+            <span class="admin-destaque"> INTELIGÊNCIA OPERACIONAL </span>
+
+            <h1>Relatórios</h1>
+
+            <p>
+              Consulte os indicadores e acompanhe as operações do Mercado
+              Fictício.
+            </p>
+          </div>
+
+          <div class="relatorios-acoes">
+            <button
+              type="button"
+              class="admin-botao-secundario"
+              id="imprimir-relatorio"
+            >
+              <i class="fas fa-print"></i>
+              Imprimir
+            </button>
+
+            <button type="button" class="admin-botao" id="exportar-relatorio">
+              <i class="fas fa-download"></i>
+              Exportar CSV
+            </button>
+          </div>
+        </section>
+
+        <!-- INDICADORES GERAIS -->
+
+        <section class="relatorios-indicadores">
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-azul">
+              <i class="fas fa-box"></i>
+            </div>
+
+            <span>Produtos cadastrados</span>
+
+            <strong id="relatorio-total-produtos">0</strong>
+          </article>
+
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-verde">
+              <i class="fas fa-warehouse"></i>
+            </div>
+
+            <span>Unidades em estoque</span>
+
+            <strong id="relatorio-total-unidades">0</strong>
+          </article>
+
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-amarelo">
+              <i class="fas fa-tags"></i>
+            </div>
+
+            <span>Promoções ativas</span>
+
+            <strong id="relatorio-total-promocoes">0</strong>
+          </article>
+
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-vermelho">
+              <i class="fas fa-triangle-exclamation"></i>
+            </div>
+
+            <span>Produtos em situação crítica</span>
+
+            <strong id="relatorio-total-criticos">0</strong>
+          </article>
+        </section>
+
+        <!-- GRÁFICOS OPERACIONAIS -->
+
+        <section class="relatorios-graficos">
+          <article class="admin-painel">
+            <div class="painel-cabecalho">
+              <h2>Produtos por categoria</h2>
+
+              <p>Distribuição dos produtos cadastrados.</p>
+            </div>
+
+            <div
+              class="relatorio-barras"
+              id="relatorio-barras-categorias"
+            ></div>
+          </article>
+
+          <article class="admin-painel">
+            <div class="painel-cabecalho">
+              <h2>Situação do estoque</h2>
+
+              <p>Distribuição conforme a disponibilidade.</p>
+            </div>
+
+            <div class="relatorio-estoque-visual">
+              <div
+                class="relatorio-grafico-circular"
+                id="relatorio-grafico-estoque"
+                role="img"
+                aria-label="Situação do estoque"
+              >
+                <div class="relatorio-grafico-centro">
+                  <strong id="relatorio-grafico-total">0</strong>
+
+                  <span>Produtos</span>
+                </div>
+              </div>
+
+              <div
+                class="relatorio-legendas"
+                id="relatorio-legendas-estoque"
+              ></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- RELATÓRIOS DETALHADOS -->
+
+        <section class="admin-painel" id="painel-relatorios">
+          <div class="painel-cabecalho">
+            <h2 id="relatorio-titulo">Relatório de produtos</h2>
+
+            <p id="relatorio-contador">Nenhum registro encontrado.</p>
+          </div>
+
+          <!-- FILTROS -->
+
+          <div class="relatorios-filtros">
+            <div class="admin-campo">
+              <label for="tipo-relatorio"> Tipo de relatório </label>
+
+              <select id="tipo-relatorio">
+                <option value="produtos">Produtos</option>
+
+                <option value="categorias">Categorias</option>
+
+                <option value="promocoes">Promoções</option>
+
+                <option value="estoque">Estoque</option>
+
+                <option value="movimentacoes">Movimentações de estoque</option>
+
+                <option value="funcionarios">Funcionários</option>
+
+                <option value="atividades">Atividades administrativas</option>
+              </select>
+            </div>
+
+            <div class="admin-campo">
+              <label for="pesquisa-relatorio"> Pesquisar </label>
+
+              <input
+                type="search"
+                id="pesquisa-relatorio"
+                placeholder="Pesquisar registros..."
+              />
+            </div>
+
+            <div class="admin-campo relatorio-filtro-data" hidden>
+              <label for="relatorio-data-inicial"> Data inicial </label>
+
+              <input type="date" id="relatorio-data-inicial" />
+            </div>
+
+            <div class="admin-campo relatorio-filtro-data" hidden>
+              <label for="relatorio-data-final"> Data final </label>
+
+              <input type="date" id="relatorio-data-final" />
+            </div>
+
+            <button
+              type="button"
+              class="admin-botao-secundario"
+              id="limpar-filtros-relatorio"
+            >
+              <i class="fas fa-filter-circle-xmark"></i>
+              Limpar filtros
+            </button>
+          </div>
+
+          <p class="mensagem-login" id="relatorio-erro" role="alert" hidden></p>
+
+          <!-- TABELA DINÂMICA -->
+
+          <div class="tabela-container">
+            <table class="admin-tabela">
+              <thead id="relatorio-tabela-cabecalho"></thead>
+
+              <tbody id="relatorio-tabela-corpo"></tbody>
+            </table>
+          </div>
+
+          <p class="admin-vazio" id="relatorio-vazio" hidden>
+            Nenhum registro corresponde aos filtros.
+          </p>
+
+          <p class="relatorio-atualizacao" id="relatorio-atualizacao"></p>
+        </section>
+      </main>
+      <!-- RODAPÉ ADMINISTRATIVO -->
+      <footer class="admin-rodape">
+        <p>© 2026 Mercado Fictício — Sistema de gestão</p>
+        <span>Versão 1.0 — Demonstrativa</span>
+      </footer>
+    </div>
+    <script src="../dados.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciamento de funcionários | Mercado Fictício</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="pagina-admin">
+    <a href="#conteudo-principal" class="pular-conteudo">
+      Pular para o conteúdo principal
+    </a>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-identidade">
+        <a href="dashboard.html" class="admin-logo">
+          MERCADO <strong>FICTÍCIO</strong>
+        </a>
+        <span>PAINEL ADMINISTRATIVO</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Menu administrativo">
+        <span class="sidebar-legenda">VISÃO GERAL</span>
+        <a href="dashboard.html">
+          <i class="fas fa-chart-pie"></i>
+          Dashboard
+        </a>
+        <span class="sidebar-legenda">GERENCIAMENTO</span>
+        <a href="produtos.html">
+          <i class="fas fa-box"></i>
+          Produtos
+        </a>
+        <a href="categorias.html">
+          <i class="fas fa-layer-group"></i>
+          Categorias
+        </a>
+        <a href="promocoes.html">
+          <i class="fas fa-tags"></i>
+          Promoções
+        </a>
+        <a href="estoque.html">
+          <i class="fas fa-warehouse"></i>
+          Estoque
+        </a>
+        <span class="sidebar-legenda">ADMINISTRAÇÃO</span>
+        <a href="funcionarios.html" class="ativo" aria-current="page">
+          <i class="fas fa-users"></i>
+          Funcionários
+        </a>
+        <a href="relatorios.html">
+          <i class="fas fa-chart-column"></i>
+          Relatórios
+        </a>
+        <a href="configuracoes.html">
+          <i class="fas fa-gear"></i>
+          Configurações
+        </a>
+      </nav>
+      <div class="sidebar-rodape">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-globe"></i>
+          Visualizar site
+        </a>
+        <button type="button" id="sair-sistema">
+          <i class="fas fa-right-from-bracket"></i>
+          Sair do sistema
+        </button>
+      </div>
+    </aside>
+    <!-- FUNDO DO MENU MOBILE -->
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+    <!-- ÁREA PRINCIPAL -->
+    <div class="admin-area">
+      <!-- CABEÇALHO ADMINISTRATIVO -->
+      <header class="admin-header">
+        <div class="admin-header-titulo">
+          <button
+            type="button"
+            id="alternar-menu"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2>Painel administrativo</h2>
+            <span>Mercado Fictício</span>
+          </div>
+        </div>
+        <div class="admin-perfil">
+          <div class="perfil-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="perfil-info">
+            <strong>Administrador</strong>
+            <span>Gestor do sistema</span>
+          </div>
+        </div>
+      </header>
+      <!-- CONTEÚDO DO DASHBOARD -->
+      <main class="admin-conteudo" id="conteudo-principal" tabindex="-1">
+        <!-- CABEÇALHO DO MÓDULO -->
+
+        <section class="modulo-cabecalho">
+          <div>
+            <span class="admin-destaque"> ADMINISTRAÇÃO </span>
+
+            <h1>Funcionários</h1>
+
+            <p>
+              Gerencie a equipe, os cargos e os níveis de acesso ao sistema.
+            </p>
+          </div>
+
+          <button type="button" class="admin-botao" id="novo-funcionario">
+            <i class="fas fa-user-plus"></i>
+            Novo funcionário
+          </button>
+        </section>
+
+        <!-- INDICADORES -->
+
+        <section
+          class="funcionarios-indicadores"
+          aria-label="Indicadores de funcionários"
+        >
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-azul">
+              <i class="fas fa-users"></i>
+            </div>
+
+            <span>Total de funcionários</span>
+
+            <strong id="funcionarios-total">0</strong>
+          </article>
+
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-verde">
+              <i class="fas fa-user-check"></i>
+            </div>
+
+            <span>Funcionários ativos</span>
+
+            <strong id="funcionarios-ativos">0</strong>
+          </article>
+
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-vermelho">
+              <i class="fas fa-user-slash"></i>
+            </div>
+
+            <span>Funcionários inativos</span>
+
+            <strong id="funcionarios-inativos">0</strong>
+          </article>
+
+          <article class="indicador-card">
+            <div class="indicador-icone indicador-amarelo">
+              <i class="fas fa-user-shield"></i>
+            </div>
+
+            <span>Administradores ativos</span>
+
+            <strong id="funcionarios-administradores">0</strong>
+          </article>
+        </section>
+
+        <!-- LISTAGEM DOS FUNCIONÁRIOS -->
+
+        <section class="admin-painel">
+          <div class="painel-cabecalho">
+            <h2>Funcionários cadastrados</h2>
+
+            <p id="contador-funcionarios" role="status">
+              0 funcionários encontrados
+            </p>
+          </div>
+
+          <!-- FILTROS -->
+
+          <div class="admin-filtros funcionarios-filtros">
+            <input
+              type="search"
+              id="pesquisa-funcionarios"
+              placeholder="Pesquisar nome, usuário ou cargo..."
+              aria-label="Pesquisar funcionário"
+            />
+
+            <select
+              id="filtro-nivel-funcionario"
+              aria-label="Filtrar nível de acesso"
+            >
+              <option value="todos">Todos os níveis</option>
+
+              <option value="administrador">Administrador</option>
+
+              <option value="gerente">Gerente</option>
+
+              <option value="estoquista">Estoquista</option>
+
+              <option value="operador">Operador</option>
+            </select>
+
+            <select
+              id="filtro-status-funcionario"
+              aria-label="Filtrar situação"
+            >
+              <option value="todos">Todas as situações</option>
+
+              <option value="ativo">Ativo</option>
+
+              <option value="inativo">Inativo</option>
+            </select>
+          </div>
+
+          <!-- TABELA -->
+
+          <div class="tabela-container">
+            <table class="admin-tabela">
+              <thead>
+                <tr>
+                  <th>Funcionário</th>
+                  <th>Usuário</th>
+                  <th>Cargo</th>
+                  <th>Nível de acesso</th>
+                  <th>Situação</th>
+                  <th>Credenciais</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="tabela-funcionarios"></tbody>
+            </table>
+          </div>
+
+          <p class="admin-vazio" id="funcionarios-vazio" hidden>
+            Nenhum funcionário encontrado.
+          </p>
+        </section>
+
+        <!-- NÍVEIS DE ACESSO -->
+
+        <section class="admin-painel funcionarios-permissoes">
+          <div class="painel-cabecalho">
+            <h2>Níveis de acesso</h2>
+
+            <p>
+              Conheça os perfis e as permissões previstas para cada usuário do
+              sistema.
+            </p>
+          </div>
+
+          <div class="permissoes-grid" id="permissoes-grid"></div>
+        </section>
+
+        <!-- MODAL DE FUNCIONÁRIO -->
+
+        <dialog
+          class="admin-modal"
+          id="modal-funcionario"
+          aria-labelledby="modal-funcionario-titulo"
+        >
+          <div class="modal-cabecalho">
+            <h2 id="modal-funcionario-titulo">Novo funcionário</h2>
+
+            <button
+              type="button"
+              id="fechar-modal-funcionario"
+              aria-label="Fechar formulário"
+            >
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+
+          <form id="form-funcionario">
+            <input type="hidden" id="funcionario-id" />
+
+            <div class="admin-campo">
+              <label for="funcionario-nome"> Nome completo </label>
+
+              <input
+                type="text"
+                id="funcionario-nome"
+                placeholder="Nome do funcionário"
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="admin-form-grid">
+              <div class="admin-campo">
+                <label for="funcionario-usuario"> Nome de usuário </label>
+
+                <input
+                  type="text"
+                  id="funcionario-usuario"
+                  placeholder="Ex.: joao.silva"
+                  maxlength="30"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+
+              <div class="admin-campo">
+                <label for="funcionario-cargo"> Cargo </label>
+
+                <input
+                  type="text"
+                  id="funcionario-cargo"
+                  placeholder="Ex.: Repositor"
+                  maxlength="60"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="admin-form-grid">
+              <div class="admin-campo">
+                <label for="funcionario-email"> E-mail </label>
+
+                <input
+                  type="email"
+                  id="funcionario-email"
+                  placeholder="E-mail do funcionário"
+                  maxlength="120"
+                />
+              </div>
+
+              <div class="admin-campo">
+                <label for="funcionario-telefone"> Telefone </label>
+
+                <input
+                  type="tel"
+                  id="funcionario-telefone"
+                  placeholder="(00) 00000-0000"
+                  maxlength="20"
+                />
+              </div>
+            </div>
+
+            <div class="admin-form-grid">
+              <div class="admin-campo">
+                <label for="funcionario-nivel"> Nível de acesso </label>
+
+                <select id="funcionario-nivel" required>
+                  <option value="operador">Operador</option>
+
+                  <option value="estoquista">Estoquista</option>
+
+                  <option value="gerente">Gerente</option>
+
+                  <option value="administrador">Administrador</option>
+                </select>
+              </div>
+
+              <div class="admin-campo">
+                <label for="funcionario-status"> Situação </label>
+
+                <select id="funcionario-status" required>
+                  <option value="ativo">Ativo</option>
+
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+            </div>
+            <!-- CREDENCIAIS DE ACESSO -->
+
+            <div class="funcionario-credenciais">
+              <strong>
+                <i class="fas fa-key"></i>
+                Credenciais de acesso
+              </strong>
+
+              <div class="admin-campo">
+                <label for="funcionario-senha"> Senha demonstrativa </label>
+
+                <input
+                  type="password"
+                  id="funcionario-senha"
+                  placeholder="Mínimo de 6 caracteres"
+                  minlength="6"
+                  maxlength="64"
+                  autocomplete="new-password"
+                />
+              </div>
+
+              <p id="funcionario-senha-orientacao">
+                Defina uma senha para o funcionário acessar o sistema.
+              </p>
+            </div>
+            <!-- PRÉVIA DAS PERMISSÕES -->
+
+            <div class="funcionario-acessos">
+              <strong>
+                <i class="fas fa-shield-halved"></i>
+                Permissões deste perfil
+              </strong>
+
+              <div id="funcionario-acessos-lista"></div>
+            </div>
+
+            <p
+              class="mensagem-login"
+              id="funcionario-erro"
+              role="alert"
+              hidden
+            ></p>
+
+            <div class="modal-acoes">
+              <button
+                type="button"
+                class="admin-botao-secundario"
+                id="cancelar-funcionario"
+              >
+                Cancelar
+              </button>
+
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+
+                Salvar funcionário
+              </button>
+            </div>
+          </form>
+        </dialog>
+        <!-- MODAL DE GERENCIAMENTO DE CREDENCIAIS -->
+
+        <dialog
+          class="admin-modal"
+          id="modal-credenciais"
+          aria-labelledby="modal-credenciais-titulo"
+        >
+          <div class="modal-cabecalho">
+            <h2 id="modal-credenciais-titulo">Credenciais de acesso</h2>
+
+            <button
+              type="button"
+              id="fechar-modal-credenciais"
+              aria-label="Fechar formulário"
+            >
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+
+          <form id="form-credenciais">
+            <input type="hidden" id="credenciais-id" />
+
+            <div class="credenciais-identidade">
+              <i class="fas fa-user-shield"></i>
+
+              <div>
+                <strong id="credenciais-nome"> Funcionário </strong>
+
+                <span id="credenciais-situacao">
+                  Situação das credenciais
+                </span>
+              </div>
+            </div>
+
+            <div class="admin-campo">
+              <label for="credenciais-usuario"> Nome de usuário </label>
+
+              <input
+                type="text"
+                id="credenciais-usuario"
+                maxlength="30"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <div class="admin-campo">
+              <label>Senha atual</label>
+
+              <div class="credenciais-senha-atual" id="credenciais-senha-atual">
+                Senha não exibida
+              </div>
+            </div>
+
+            <div class="admin-campo">
+              <label for="credenciais-nova-senha">
+                Nova senha demonstrativa
+              </label>
+
+              <input
+                type="password"
+                id="credenciais-nova-senha"
+                minlength="6"
+                maxlength="64"
+                autocomplete="new-password"
+                placeholder="Informe uma nova senha"
+              />
+            </div>
+
+            <p class="credenciais-orientacao" id="credenciais-orientacao">
+              A senha atual não pode ser visualizada.
+            </p>
+
+            <p
+              class="mensagem-login"
+              id="credenciais-erro"
+              role="alert"
+              hidden
+            ></p>
+
+            <div class="modal-acoes">
+              <button
+                type="button"
+                class="admin-botao-secundario"
+                id="cancelar-credenciais"
+              >
+                Cancelar
+              </button>
+
+              <button type="submit" class="admin-botao">
+                <i class="fas fa-floppy-disk"></i>
+
+                Salvar credenciais
+              </button>
+            </div>
+          </form>
+
+          <!-- ÁREA DE EXCLUSÃO -->
+
+          <div class="credenciais-exclusao">
+            <strong>Revogação de acesso</strong>
+
+            <p>
+              Remova as credenciais deste funcionário sem excluir seu cadastro
+              ou histórico.
+            </p>
+
+            <button
+              type="button"
+              class="botao-excluir-credenciais"
+              id="excluir-credenciais"
+            >
+              <i class="fas fa-trash"></i>
+
+              Excluir credenciais
+            </button>
+          </div>
+        </dialog>
+      </main>
+      <!-- RODAPÉ ADMINISTRATIVO -->
+      <footer class="admin-rodape">
+        <p>© 2026 Mercado Fictício — Sistema de gestão</p>
+        <span>Versão 1.0 — Demonstrativa</span>
+      </footer>
+    </div>
+    <script src="../dados.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

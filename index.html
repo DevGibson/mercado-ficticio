@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mercado Fictício | Qualidade e economia</title>
+    <meta
+      name="description"
+      content="Conheça o Mercado Fictício, um projeto demonstrativo de supermercado com departamentos, produtos, ofertas, catálogo digital e informações institucionais."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="pular-conteudo">
+      Pular para o conteúdo principal
+    </a>
+    <!-- CABEÇALHO -->
+    <header class="header">
+      <div class="container">
+        <a href="#inicio" class="logo">
+          <span>MERCADO</span>
+          <strong>FICTÍCIO</strong>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="#inicio" aria-current="page">Início</a>
+          <a href="#departamentos">Departamentos</a>
+          <a href="#ofertas">Ofertas</a>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#contato">Contato</a>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="encarte.html">Encarte</a>
+        </nav>
+      </div>
+    </header>
+    <!-- HERO -->
+    <main id="conteudo-principal" tabindex="-1">
+      <section id="inicio" class="hero">
+        <div class="container">
+          <div class="hero-conteudo">
+            <span class="destaque"> SEJA BEM VINDO AO MERCADO FICTÍCIO </span>
+            <h1>Qualidade, variedade e economia para a sua família.</h1>
+            <p>Tudo o que você precisa para o seu dia a dia, em um só lugar.</p>
+            <a href="#departamentos" class="botao-principal">
+              Conheça nossos produtos
+            </a>
+          </div>
+          <div class="hero-imagem">
+            <img
+              class="hero-slide ativo"
+              src="assets/hero/silhueta-de-um-ambiente-interno-de-supermercado.jpg"
+              alt="Ambiente interno do supermercado"
+              fetchpriority="high"
+            />
+
+            <img
+              class="hero-slide"
+              src="assets/hero/silhueta-de-uma-composicao-de-produtos-alimenticios.jpg"
+              alt="Variedade de produtos alimentícios"
+              fetchpriority="low"
+              decoding="async"
+            />
+
+            <img
+              class="hero-slide"
+              src="assets/hero/silhueta-de-uma-familia-realizando-compras-no-supermercado.jpg"
+              alt="Família realizando compras no supermercado"
+              fetchpriority="low"
+              decoding="async"
+            />
+            <button
+              type="button"
+              class="controle-carrossel"
+              id="controle-carrossel"
+              hidden
+            >
+              Pausar apresentação
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="departamentos" class="departamentos">
+        <div class="container">
+          <div class="departamentos-titulo">
+            <span class="destaque"> CONHEÇA NOSSAS SEÇÕES </span>
+            <h2>Nossos departamentos</h2>
+            <p>Tudo o que você procura, organizado em um só lugar.</p>
+          </div>
+          <div class="departamentos-grid" id="departamentos-grid"></div>
+        </div>
+      </section>
+      <!-- OFERTAS E PROMOÇÕES -->
+      <section id="ofertas" class="ofertas">
+        <div class="container">
+          <div class="ofertas-titulo">
+            <span class="destaque"> ECONOMIA PARA SUA FAMÍLIA </span>
+            <h2>Ofertas especiais para você!</h2>
+            <p>Confira nossas ofertas e aproveite para economizar.</p>
+          </div>
+          <div class="ofertas-grid" id="ofertas-grid"></div>
+          <p class="ofertas-vazio" id="ofertas-vazio" hidden>
+            Nenhuma oferta disponível no momento. Confira nossos produtos no
+            catálogo.
+          </p>
+          <!-- ACESSO AO ENCARTE DIGITAL -->
+          <div class="ofertas-encarte">
+            <a href="encarte.html" class="botao-principal">
+              <i class="fas fa-newspaper"></i>
+              Confira nosso encarte digital
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- SOBRE O MERCADO -->
+      <section id="sobre" class="sobre-mercado">
+        <div class="container">
+          <div class="sobre-conteudo">
+            <span class="destaque"> CONHEÇA NOSSA HISTÓRIA </span>
+            <h2>Mais do que um mercado, fazemos parte da sua família.</h2>
+            <p>
+              Trabalhamos para oferecer qualidade, variedade e economia,
+              proporcionando uma experiência de compra agradável para você e sua
+              família.
+            </p>
+            <p>
+              Nosso compromisso é atender cada cliente com atenção, respeito e
+              dedicação.
+            </p>
+          </div>
+          <div class="sobre-visual">
+            <img
+              src="assets/sobre/silhueta-fachada-supermercado-de-bairro.jpg"
+              alt="Fachada do Mercado Fictício"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
+      <!-- GALERIA DE IMAGENS -->
+      <section id="galeria" class="galeria">
+        <div class="container">
+          <div class="galeria-titulo">
+            <span class="destaque"> UM POUCO DO NOSSO MERCADO </span>
+            <h2>Conheça nosso mercado</h2>
+            <p>Um pouco do nosso espaço, produtos e atendimento.</p>
+          </div>
+          <div class="galeria-grid">
+            <!-- CORREDORES -->
+            <div class="galeria-card">
+              <div class="galeria-imagem">
+                <img
+                  src="assets/galeria/corredores-do-supermercado.png"
+                  alt="Corredores do supermercado"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Nossos corredores</h3>
+            </div>
+
+            <!-- HORTIFRUTI -->
+            <div class="galeria-card">
+              <div class="galeria-imagem">
+                <img
+                  src="assets/galeria/setor-de-hortifruti.png"
+                  alt="Setor de hortifruti"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Nosso hortifrúti</h3>
+            </div>
+
+            <!-- PADARIA -->
+            <div class="galeria-card">
+              <div class="galeria-imagem">
+                <img
+                  src="assets/galeria/setor-de-padaria.png"
+                  alt="Setor de padaria"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Nossa padaria</h3>
+            </div>
+
+            <!-- AÇOUGUE -->
+            <div class="galeria-card">
+              <div class="galeria-imagem">
+                <img
+                  src="assets/galeria/setor-de-acougue.png"
+                  alt="Setor de açougue"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Nosso açougue</h3>
+            </div>
+
+            <!-- CAIXAS -->
+            <div class="galeria-card">
+              <div class="galeria-imagem">
+                <img
+                  src="assets/galeria/area-dos-caixas.png"
+                  alt="Área dos caixas"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Nossos caixas</h3>
+            </div>
+
+            <!-- ATENDIMENTO -->
+            <div class="galeria-card">
+              <div class="galeria-imagem">
+                <img
+                  src="assets/galeria/area-de-atendimento-aos-clientes.png"
+                  alt="Área de atendimento aos clientes"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>Nosso atendimento</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ÁREA DE VÍDEOS -->
+      <section id="videos" class="videos">
+        <div class="container">
+          <div class="videos-titulo">
+            <span class="destaque"> CONTEÚDO ESPECIAL </span>
+            <h2>Conheça mais de perto</h2>
+            <p>Acompanhe nossos vídeos e fique por dentro das novidades.</p>
+          </div>
+          <div class="video-apresentacao">
+            <div class="video-placeholder">
+              <span class="video-icone"> ÁREA DE VÍDEO </span>
+              <h3>Nosso mercado em movimento</h3>
+              <p>
+                Em breve, apresentaremos nossos conteúdos especiais por aqui.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOCALIZAÇÃO E CONTATO -->
+      <section id="contato" class="contato">
+        <div class="container">
+          <div class="contato-titulo">
+            <span class="destaque"> ESTAMOS PERTO DE VOCÊ </span>
+            <h2>Venha nos visitar!</h2>
+            <p>Será um prazer receber você e sua família.</p>
+          </div>
+          <div class="contato-grid">
+            <!-- LOCALIZAÇÃO -->
+            <article class="contato-card">
+              <div class="contato-icone">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <h3>Nossa localização</h3>
+              <p id="mercado-endereco">Guabiruba — SC</p>
+              <span class="contato-legenda"> LOCALIZAÇÃO DEMONSTRATIVA </span>
+            </article>
+            <!-- HORÁRIO -->
+            <article class="contato-card">
+              <div class="contato-icone">
+                <i class="fas fa-clock"></i>
+              </div>
+              <h3>Horário de funcionamento</h3>
+              <p id="mercado-horario-semana">Segunda a sexta: 8h às 20h</p>
+              <p id="mercado-horario-sabado">Sábado: 8h às 18h</p>
+              <p id="mercado-horario-domingo">Domingo: 8h às 12h</p>
+              <span class="contato-legenda"> HORÁRIOS ILUSTRATIVOS </span>
+            </article>
+            <!-- ATENDIMENTO -->
+            <article class="contato-card">
+              <div class="contato-icone">
+                <i class="fas fa-headset"></i>
+              </div>
+              <h3>Fale conosco</h3>
+              <p>Estamos à disposição para atender você.</p>
+              <p id="mercado-telefone" hidden></p>
+              <div class="redes-sociais">
+                <a
+                  id="mercado-instagram"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                >
+                  <i class="fab fa-instagram"></i>
+                </a>
+
+                <a
+                  id="mercado-whatsapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                >
+                  <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a
+                  id="mercado-email"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="E-mail"
+                >
+                  <i class="fas fa-envelope"></i>
+                </a>
+              </div>
+              <span class="contato-legenda">
+                NOSSOS CANAIS DE ATENDIMENTO
+              </span>
+            </article>
+          </div>
+          <!-- ESPAÇO DE LOCALIZAÇÃO -->
+          <div class="localizacao-visual">
+            <iframe
+              id="mercado-mapa"
+              src="https://www.google.com/maps?q=Guabiruba,+SC&output=embed"
+              width="100%"
+              height="350"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização do Mercado Fictício"
+            >
+            </iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-conteudo">
+          <!-- IDENTIDADE DO MERCADO -->
+          <div class="footer-marca">
+            <a href="#inicio" class="footer-logo">
+              MERCADO <strong>FICTÍCIO</strong>
+            </a>
+            <p>
+              Qualidade, variedade e economia para você e toda a sua família.
+            </p>
+          </div>
+          <!-- NAVEGAÇÃO -->
+          <nav class="footer-links" aria-label="Navegação do rodapé">
+            <h3>Navegação</h3>
+            <a href="#inicio">Início</a>
+            <a href="#departamentos">Departamentos</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#sobre">Sobre nós</a>
+            <a href="#contato">Contato</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="encarte.html">Encarte</a>
+          </nav>
+        </div>
+        <!-- DIREITOS AUTORAIS -->
+        <div class="footer-final">
+          <p>© 2026 Mercado Fictício. Todos os direitos reservados.</p>
+          <span
+            >Projeto demonstrativo desenvolvido para fins de apresentação.</span
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="dados.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

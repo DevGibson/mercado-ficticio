@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo | Mercado Fictício</title>
+    <meta
+      name="description"
+      content="Explore o catálogo digital do Mercado Fictício. Consulte categorias, produtos, preços, ofertas e disponibilidade em estoque."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="pular-conteudo">
+      Pular para o conteúdo principal
+    </a>
+    <!-- CABEÇALHO -->
+    <header class="header">
+      <div class="container">
+        <a href="index.html#inicio" class="logo">
+          <span>MERCADO</span>
+          <strong>FICTÍCIO</strong>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="index.html#inicio">Início</a>
+          <a href="index.html#departamentos">Departamentos</a>
+          <a href="index.html#ofertas">Ofertas</a>
+          <a href="index.html#sobre">Sobre nós</a>
+          <a href="index.html#contato">Contato</a>
+          <a href="catalogo.html" aria-current="page"> Catálogo </a>
+          <a href="encarte.html">Encarte</a>
+        </nav>
+      </div>
+    </header>
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudo-principal" tabindex="-1">
+      <section class="catalogo">
+        <div class="container">
+          <span>ENCONTRE SEUS PRODUTOS</span>
+          <h1>Nosso catálogo</h1>
+          <p>
+            Confira nossos produtos, conheça as categorias e encontre tudo o que
+            precisa para o seu dia a dia.
+          </p>
+        </div>
+      </section>
+      <!-- CATEGORIAS DO CATÁLOGO -->
+      <section class="categorias-catalogo">
+        <div class="container">
+          <div class="categorias-cabecalho">
+            <span>NAVEGUE POR SETOR</span>
+            <h2>Explore nossas categorias</h2>
+            <p>
+              Encontre facilmente os produtos que fazem parte do seu dia a dia.
+            </p>
+          </div>
+          <div class="categorias-grid" id="categorias-grid"></div>
+        </div>
+      </section>
+      <!-- PRODUTOS EM DESTAQUE -->
+      <section class="produtos-catalogo" id="produtos">
+        <div class="container">
+          <div class="produtos-cabecalho">
+            <span>SELEÇÃO ESPECIAL</span>
+            <h2>Produtos em destaque</h2>
+            <p>
+              Confira alguns dos produtos disponíveis em nosso mercado.
+              Qualidade e economia para o seu dia a dia.
+            </p>
+
+            <div class="produtos-filtros">
+              <input
+                type="search"
+                id="pesquisa-produtos"
+                placeholder="Buscar produto..."
+                aria-label="Buscar produtos"
+              />
+              <select id="filtro-categoria" aria-label="Filtrar por categoria">
+                <option value="todos">Todas as categorias</option>
+              </select>
+              <button type="button" id="limpar-filtros">Limpar filtros</button>
+            </div>
+          </div>
+          <p
+            class="somente-leitor"
+            id="contador-produtos-catalogo"
+            role="status"
+            aria-atomic="true"
+          ></p>
+          <div class="produtos-grid"></div>
+          <p class="produtos-vazio" id="produtos-vazio" hidden>
+            Nenhum produto encontrado. Tente outra pesquisa ou categoria.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="dados.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
